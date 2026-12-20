@@ -22,6 +22,11 @@ The Hardware link jumps to four projects. The R&D link goes directly to the lab.
 
 The two WebGL views use procedural line and point buffers. They load near the viewport, pause when hidden and share their geometry with a Canvas 2D fallback. Each moving panel can be paused independently. Reduced motion starts the panels paused with the trace already drawn.
 
+### Featured projects
+
+- [LLM Pipeline Explorer](https://llm-pipeline-explorer-red-phi.vercel.app/) — [GitHub source](https://github.com/Dhairya-Dev-Singh/llm-pipeline-explorer)
+- [LLM Playground](https://llm-playground-omega-ruddy.vercel.app/) — [GitHub source](https://github.com/Dhairya-Dev-Singh/LLM-Playground)
+
 ## Step 3 · Software, recognition, skills and contact
 
 The copper trace changes to a cyan data bus at the software section. The Patels phone preview switches between inventory and orders. The browser preview switches between solar, detailing and certificate designs. These are CSS mockups with illustrative data. Each tab can display a screenshot from the assets folder while keeping the switcher controls.

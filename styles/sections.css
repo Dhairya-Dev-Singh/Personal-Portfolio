@@ -158,3 +158,14 @@ address svg {color:var(--gold);width:14px}
   .connect {gap:30px}
   address a {grid-template-columns:54px minmax(0,1fr) 14px;gap:8px}
 }
+
+.featured-projects {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);margin:0 0 clamp(42px,5vw,72px)}
+.featured-card {border:1px solid #31403a;border-radius:12px;background:linear-gradient(145deg,#141c19,#0d1210);padding:clamp(22px,3vw,40px);transition:border-color .25s,box-shadow .25s}
+.featured-card:hover,.featured-card:focus-within {border-color:var(--gold);box-shadow:0 4px 32px #d4843420}
+.featured-index {font:500 10px var(--mono);letter-spacing:.12em;color:var(--cyan)}
+.featured-card h3 {font:600 clamp(24px,2.4vw,36px)/1.15 var(--heading);letter-spacing:-.04em;margin:22px 0 12px}
+.featured-card p {font:400 15px/1.7 Inter,Arial,sans-serif;color:#afbbb5;min-height:3.4em}
+.featured-links {display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:24px}
+.featured-links a {color:var(--gold);font:500 12px var(--mono)}
+.featured-links a:hover {color:var(--cyan)}
+@media(width < 768px){.featured-projects {grid-template-columns:1fr;gap:15px}.featured-card p {min-height:0}}
