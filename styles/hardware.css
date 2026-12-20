@@ -1,0 +1,90 @@
+#hardware {
+  --copper:#d4a373; --amber:#ffb703; --gap:clamp(48px,5vw,86px);
+  width:min(calc(100% - 2 * var(--edge)),1380px);
+  margin:clamp(60px,9vw,145px) auto 0;
+}
+#hardware,.project {scroll-margin-top:calc(var(--bar) + 30px)}
+#hardware-title {font:600 clamp(38px,5.5vw,88px)/1.06 var(--heading);letter-spacing:-.065em;margin:18px 0 48px}
+.circuit {position:relative;display:flex;flex-direction:column;padding:56px 0 45px}
+.routing {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;stroke-width:2}
+.unlit,.sockets {stroke:#674429}
+.current {stroke:var(--gold);filter:drop-shadow(0 0 4px #ffb70388)}
+.spark {stroke:none;fill:#ffefbe;filter:drop-shadow(0 0 5px var(--amber))}
+.sockets circle {fill:var(--bg)}
+.sockets .on {stroke:var(--gold);filter:drop-shadow(0 0 4px #ffb70377)}
+.sockets .on circle:last-child {fill:var(--amber)}
+.project {
+  --inset:clamp(22px,2.3vw,36px);
+  width:calc(50% - var(--gap));position:relative;
+  background:linear-gradient(150deg,#151c1a,#0e1412);border:1px solid #303b37;
+  border-radius:12px;transition:border-color .45s,box-shadow .45s;overflow:hidden;
+}
+.project:nth-of-type(even) {align-self:flex-end}
+.project+.project {margin-top:clamp(-205px,-14vw,-100px)}
+.project.powered {border-color:#976e43;box-shadow:0 10px 55px #0003,inset 0 0 22px #edb47704}
+.instrument {
+  background:radial-gradient(ellipse at 50% 55%,#12322d70,transparent 75%),#080d0c;
+  height:clamp(220px,19vw,310px);position:relative;isolation:isolate;
+  border-bottom:1px solid #ffffff1c;
+}
+.instrument::before {content:'';position:absolute;inset:0;background:radial-gradient(#c2fff922 .8px,transparent 1px) center / 15px 15px;z-index:-1}
+.instrument canvas {display:block;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+.instrument>span {position:absolute;top:18px;left:20px;pointer-events:none;font:500 10px var(--mono);letter-spacing:.12em;color:#aabdb7;text-transform:uppercase}
+.simulate {position:absolute;top:7px;right:8px;width:38px;height:38px;color:var(--cyan);background:#091310aa;border-radius:6px}
+.simulate::before {content:'';width:5px;height:11px;border-inline:2px solid currentColor}
+.simulate[aria-pressed=true]::before {width:0;height:0;border:6px solid transparent;border-right:0;border-left:9px solid}
+.simulate:hover {background:#203830}
+.spec {padding:var(--inset)}
+.distinction {font:500 clamp(11px,.85vw,14px)/1.55 var(--mono);color:var(--gold)}
+.project h3 {font:600 clamp(27px,2.3vw,40px)/1.1 var(--heading);letter-spacing:-.045em;margin:13px 0 10px}
+.project h3 span {display:block;font-size:.72em;letter-spacing:-.025em;margin-top:5px;color:#dce7e3}
+.role {font:500 13px/1.5 var(--mono);color:var(--cyan)}
+.project p {font:400 clamp(15px,1.07vw,18px)/1.7 Inter,Arial,sans-serif;color:#b7c3bf;margin-top:17px}
+.pins,.lab-list {list-style:none;margin:22px 0 0;padding:0}
+.pins {display:flex;flex-wrap:wrap;gap:8px}
+.pins li {display:flex;align-items:center;gap:8px;padding:6px 9px;border:1px solid #d4a37342;border-radius:4px;font:500 11px var(--mono);color:#e5c5a4}
+.pins li::before {content:'';width:4px;height:4px;border:1px solid var(--copper);border-radius:50%}
+.architecture {height:clamp(277px,21vw,330px);padding:43px 5% 0;display:flex;flex-direction:column}
+.bus {position:relative;flex:1}
+.bus svg {position:absolute;inset:0;width:100%;height:100%;stroke:#83613d}
+.bus path {vector-effect:non-scaling-stroke}
+.bus i {position:absolute;transform:translate(-50%,-50%);height:5px;width:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.bus button {position:absolute;width:42%;height:40px;transform:translate(-50%,-50%);font:500 clamp(11px,.93vw,14px) var(--mono);color:#e1e9e6;background:#101a17;border:1px solid #79634b;border-radius:5px}
+.bus button:hover,.bus button[aria-pressed=true] {color:var(--cyan);border-color:var(--cyan);background:#0d2925}
+[data-chip=gnss] {top:20%;left:25%}
+[data-chip=pilot] {top:20%;left:75%}
+[data-chip=jetson] {top:80%;left:75%}
+[data-chip=yolo] {top:80%;left:25%}
+.architecture output {font:400 13px/1.5 Inter,Arial,sans-serif;color:#b7c8c1;min-height:85px;padding:10px 1% 12px}
+.footprint,.footprint.powered {border:1.5px dashed #ffffffb0;background:#0e1412ed}
+.footprint::after {content:'';width:40px;height:32px;position:absolute;top:var(--inset);right:var(--inset);border-block:1px solid #ffffffad;background:repeating-linear-gradient(90deg,#ffffff8a 0 4px,transparent 4px 9px) top / 100% 6px no-repeat,repeating-linear-gradient(90deg,#ffffff8a 0 4px,transparent 4px 9px) bottom / 100% 6px no-repeat}
+.lab-list li {position:relative;padding:20px 0 20px 29px;border-top:1px dashed #ffffff38}
+.lab-list li:last-child {padding-bottom:0}
+.lab-list li::before {content:'';position:absolute;left:0;top:25px;width:11px;height:11px;border:1px solid #c6d0cc;border-radius:2px}
+.lab-list h4 {font:500 19px/1.25 var(--heading);letter-spacing:-.025em;margin:0}
+.lab-list p {font-size:15px;margin-top:6px}
+@media (768px <= width <= 900px) {
+  #hardware {--gap:34px}
+  .project {--inset:18px}
+  .bus button {font-size:10px}
+  .architecture output {min-height:96px}
+}
+@media(width < 768px) {
+  #hardware {--gap:var(--gutter);width:var(--board-width)}
+  #hardware-title,#hardware>.label {margin-left:var(--gutter)}
+  #hardware-title {margin-bottom:22px}
+  .circuit {padding:32px 0 30px;align-items:flex-end}
+  .project {width:calc(100% - var(--gap));align-self:flex-end;--inset:clamp(16px,4.5vw,26px)}
+  .project+.project {margin-top:32px}
+  .instrument:not(.architecture) {height:clamp(190px,54vw,285px)}
+  .bus button {font-size:clamp(10px,2.8vw,13px);height:44px}
+  .simulate {width:44px;height:44px;top:3px;right:4px}
+  .architecture output {min-height:94px}
+  .project h3 {font-size:26px}
+  .role {font-size:12px}
+  .pins li {font-size:10px;padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce) {.spark {display:none}}
+.pulse .bus i {animation:pulse 1.25s infinite alternate}
+@keyframes pulse {from {opacity:.2}to {opacity:1;box-shadow:0 0 14px var(--cyan)}}
+.webgl-view {position:absolute;inset:0;pointer-events:none}
