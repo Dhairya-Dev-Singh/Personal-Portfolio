@@ -38,23 +38,6 @@
     timeout=setTimeout(()=>{location.assign(url.href);timeout=setTimeout(arrive,5200)},650);
   });
 
-  // The supported YouTube embed remains visible, with playback controlled by the visitor.
-  const music=document.querySelector('.music-key'),box=document.querySelector('#soundtrack');
-  function player(open){
-    box.hidden=!open;music.setAttribute('aria-expanded',String(open));
-    music.title=open?'Close soundtrack':'Open soundtrack';music.setAttribute('aria-label',music.title);
-    if(!open){box.querySelector('iframe')?.remove();return}
-    const video=document.createElement('iframe');
-    video.title='Portfolio soundtrack on YouTube';video.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-    video.referrerPolicy='strict-origin-when-cross-origin';
-    video.src='https://www.youtube-nocookie.com/embed/WUiI5aQcTow?autoplay=1&playsinline=1&loop=1&playlist=WUiI5aQcTow';
-    box.append(video);
-  }
-  music.onclick=()=>player(box.hidden);
-  box.querySelector('button').onclick=()=>{player(false);music.focus()};
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden){player(false);music.focus()}});
-  addEventListener('pagehide',()=>player(false));
-
   const approach=document.querySelector('.approach');if(!approach)return;
   const scene=document.querySelector('.night'),intro=document.querySelector('.portrait-copy');
   const reveal=document.querySelector('.discovery'),clue=document.querySelector('#scroll-clue');

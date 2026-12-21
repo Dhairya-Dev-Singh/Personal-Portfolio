@@ -12,7 +12,7 @@ nav a[aria-current=page]:after{background:var(--gold)}
 .tool{width:34px;height:38px;color:#d9d6c9;gap:6px}
 .search-key{width:auto;padding-inline:6px}kbd{font:11px var(--mono);border:1px solid var(--rule);padding:3px 5px;border-radius:4px}
 .music-key{gap:3px}.music-key i{width:2px;height:6px;background:currentColor}.music-key i:nth-child(even){height:13px;animation-delay:-.3s!important}.music-key i:nth-child(3){height:19px;animation-delay:-.6s!important}
-.music-key[aria-expanded=true] i{animation:wave .72s ease-in-out infinite alternate}@keyframes wave{to{transform:scaleY(.35)}}
+.music-key.playing i{animation:wave .72s ease-in-out infinite alternate}@keyframes wave{to{transform:scaleY(.35)}}
 .resume,.gilt,.project-link,.playground-feature .featured-links a,#inquiry button{border-radius:3px;border:1px solid var(--rim);color:var(--gold);background:transparent}
 .resume:hover,.gilt,.project-link:hover,.playground-feature .featured-links a:hover,#inquiry button:hover{background:var(--gold);color:#151811}
 .track{background:var(--gold)}

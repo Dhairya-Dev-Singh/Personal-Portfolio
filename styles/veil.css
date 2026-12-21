@@ -25,10 +25,6 @@
 @keyframes part-west{from{transform:translateX(0)}to{transform:translateX(-105%)}}
 @keyframes part-east{from{transform:translateX(0) rotate(180deg)}to{transform:translateX(105%) rotate(180deg)}}
 @keyframes fade-mark{from{opacity:1;transform:rotate(0)}to{opacity:0;transform:rotate(70deg)}}
-#soundtrack{position:fixed;z-index:21;right:3vw;top:calc(var(--bar) + 10px);width:min(390px,94vw);background:var(--panel);color:var(--gold);border:1px solid var(--rim);box-shadow:0 20px 65px #000a}
-#soundtrack div{display:flex;justify-content:space-between;align-items:center;padding:4px 12px;font-size:13px}
-#soundtrack button{width:38px;height:38px;font-size:26px}
-#soundtrack iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:none}
 .available{gap:10px;color:#eadcbf;font:500 clamp(12px,1.05vw,16px)/1.5 Inter,sans-serif;pointer-events:auto;text-shadow:0 1px 6px #000}
 .available:before{content:'';width:7px;height:7px;border-radius:100%;background:#a8e7bc;box-shadow:0 0 10px #72d89caa,0 0 0 4px #8adbaa1c;flex:none}
 .available:hover{color:var(--gold)}

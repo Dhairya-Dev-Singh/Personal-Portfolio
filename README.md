@@ -23,7 +23,8 @@ A six-page engineering portfolio combining a moonlit observatory and selectable 
 The original observatory illustration is in `assets/observatory.webp`. The 3D workbench uses procedural Three.js models, pointer picking and keyboard-accessible links. The owl opens Contact. Select a gold star or its revealed label to follow a link. Two banks of mist cover the screen before internal navigation and part as the destination appears. A scroll-driven zoom reveals project shortcuts in the observatory. Reduced motion disables the fog transition and scroll sequence. Page transitions depend on browser support.
 
 - Search with Ctrl/Command + K or the magnifying glass. Type a project, skill or achievement, then use the arrow keys and Enter.
-- The grid button switches between candlelight and blueprint palettes. The equalizer opens the requested track in a visible, opt-in YouTube player. Closing it or navigating away ends playback. A direct YouTube link is included if playback is restricted.
+- The grid button switches between candlelight and blueprint palettes. The equalizer opens independent music and wand controls. The visible YouTube player attempts to play “Hedwig’s Theme” after the mist clears and fades up over five seconds. If autoplay is blocked, open the equalizer and press Play. Closing the player pauses playback. Internal page loads restore the last position when possible. Volume, mute and loop settings are saved locally. No soundtrack recording is distributed with this project.
+- The desktop cursor is an SVG wand. Click sounds use Web Audio synthesis. Reduced motion disables the particle effects. For a hidden interaction, try typing a spell in portfolio search and pressing Enter.
 - On Hardware, switch the VAYU airflow display between hover, transition and forward flight. The visualization is qualitative and links to the [original simulator](https://coral-beaver-986507.hostingersite.com/Simulator/Simulator.html).
 - On Research, scroll or drag the slider to separate the illustrated bearing components. The ACCBI-2 wireframe remains a separate model.
 - On About, explore milestones by event year. Records without a confirmed date have a separate group.
@@ -58,9 +59,10 @@ The optional GLB files should be uncompressed, self-contained glTF 2.0 binary ex
 
 ## Source structure
 
-- `scripts/veil.js`, `styles/veil.css`, `assets/clouds.svg` — cloud transitions, room exploration and YouTube player
+- `scripts/veil.js`, `styles/veil.css`, `assets/clouds.svg` — cloud transitions and room exploration
+- `scripts/magic.js`, `styles/magic.css`, `assets/wand.svg` — YouTube playback, sound controls, wand and spells
 
-- `scripts/atelier.js` and `styles/atelier.css` — visual themes, transitions, search, soundtrack, timeline and CAD controls
+- `scripts/atelier.js` and `styles/atelier.css` — visual themes, transitions, search, timeline and CAD controls
 
 - `styles/style.css` — base typography, navigation and responsive styles
 - `styles/journey.css` — directory, responsive sections and arm viewer

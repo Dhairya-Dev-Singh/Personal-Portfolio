@@ -1,0 +1,65 @@
+/* The hot spot is the illuminated tip. Keep editing and resize cursors native. */
+@media (hover:hover) and (pointer:fine) {
+  html,body,body :is(a,button,summary,label,canvas,select,[role=button],input[type=range]),
+  body :is(button,a,summary) * {cursor:url('../assets/wand.svg') 5 5,auto!important}
+  input:not([type=range]),textarea,[contenteditable]{cursor:text}
+}
+.music-key{position:relative}
+.music-key.playing,.music-key[aria-expanded=true]{color:var(--gold)}
+.music-key.needs-play:after{content:"";position:absolute;bottom:1px;width:4px;height:4px;border-radius:100%;background:var(--gold);box-shadow:0 0 6px var(--gold)}
+.music-key.quiet:before{content:"";position:absolute;width:25px;height:2px;background:var(--gold);transform:rotate(-45deg);box-shadow:0 1px var(--bg)}
+#soundtrack{
+  position:fixed;right:clamp(12px,2vw,32px);bottom:max(16px,env(safe-area-inset-bottom));
+  z-index:22;width:min(308px,calc(100vw - 24px));overflow:auto;
+  max-height:calc(100dvh - var(--bar) - 24px);
+  color:#f6ebd6;background:linear-gradient(135deg,#bd955217,transparent 46%),var(--panel);
+  box-shadow:0 16px 52px #0009,0 0 0 3px #0c1313a6;border:1px solid var(--rim);
+  border-radius:7px;font:13px/1.3 Inter,sans-serif;
+}
+#soundtrack.expanded{width:min(368px,calc(100vw - 24px))}
+#soundtrack[hidden],#mix[hidden]{display:none}
+#soundtrack button{flex-shrink:0;width:34px;height:40px;color:#e9e3d4}
+#soundtrack button:hover,#soundtrack a:hover,#soundtrack button[aria-pressed=true],#soundtrack #album{color:var(--gold)}
+#soundtrack #album{font-size:21px;text-shadow:0 0 10px #ffbe6390}
+#soundtrack button:disabled{opacity:.5}
+#soundtrack :focus-visible{outline:1px solid var(--gold);outline-offset:-2px}
+.sound-top,.level,.sound-info,.sound-foot{display:flex;align-items:center}
+.sound-top{padding:3px 5px;gap:1px}
+.sound-top strong{margin-right:auto;font:500 19px/1.05 var(--book)}
+#soundtrack #transport{color:var(--gold)}
+.film{width:100%;aspect-ratio:16/9;min-height:200px;background:#060b0d url('../assets/observatory.webp') 73% 30%/cover}
+.film iframe{display:block;border:none;width:100%;height:100%;min-height:200px}
+#mix{padding:12px 17px 14px}
+.level{gap:11px;height:36px;font-size:13px}
+.level input{margin-left:auto;min-width:0;width:calc(100% - 105px);accent-color:var(--gold);height:24px}
+.level output{font:12px var(--mono);text-align:right;width:36px;color:var(--gold)}
+.sound-foot,.sound-info{justify-content:space-between}
+#soundtrack .sound-foot button{width:auto;font-size:13px}
+.sound-info{color:var(--cyan);font-size:12px;border-top:1px solid var(--rule);padding-top:12px}
+@media(max-width:900px){
+  #soundtrack{bottom:auto;top:calc(var(--bar) + 10px);right:12px}
+}
+@media(max-width:400px){
+  .sound-top strong{font-size:17px}
+  #soundtrack button{width:31px}
+}
+#wand-fx,#incantation{position:fixed;pointer-events:none;z-index:30}
+#wand-fx{inset:0;overflow:hidden;contain:strict;mix-blend-mode:screen}
+#wand-fx i{position:absolute;display:block}
+.stardust,.keyhole-star{width:4px;height:4px;margin:-2px;background:#ffe6a2;border-radius:50%;box-shadow:0 0 8px #ffd270}
+.stardust.cast,.keyhole-star{width:12px;height:12px;margin:-6px;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+.keyhole-star{width:24px;height:24px;background:var(--gold)}
+#wand-light{width:370px;height:370px;left:-185px;top:-185px;opacity:0;transition:opacity .45s;
+  background:radial-gradient(circle,#fff 0 2px,#bce6ff66 6px,#80c8ff30 24%,transparent 69%)}
+.lit #wand-light{opacity:1}
+.footprint{width:11px;height:24px;transform:rotate(39deg);border-radius:47% 47% 35% 35%;
+  background:linear-gradient(#ffdfa0 62%,transparent 62% 74%,#ffdca3 74%);filter:drop-shadow(0 0 4px #ffc67e99)}
+.footprint:nth-child(even){transform:rotate(51deg)}
+#incantation{left:50%;top:calc(var(--bar) + 20px);width:min(370px,90vw);opacity:0;text-align:center;
+  transform:translate(-50%,-10px);transition:opacity .3s,transform .35s;border:1px solid var(--rim);
+  background:var(--panel);box-shadow:0 14px 46px #0009;padding:18px;font:19px/1.2 var(--book);color:#eee2c6}
+#incantation.shown{opacity:1;transform:translate(-50%,0)}
+#incantation strong{display:block;font:500 19px var(--heading);color:var(--gold);margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){#wand-light,#incantation{transition:none}.music-key.playing i{animation:none}}
+.still .music-key.playing i{animation:none}
+

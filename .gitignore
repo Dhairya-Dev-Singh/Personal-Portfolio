@@ -1,2 +1,7 @@
 # Local Git history exports
 /Portfolio-Steps-*.bundle
+
+# Local media and deployment archives
+*.mp3
+/portfolio-vercel.zip
+/library-read-*/
