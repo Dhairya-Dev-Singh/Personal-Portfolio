@@ -64,7 +64,7 @@ async function scrollStory(){
   document.querySelectorAll('#cad,.circuit,.section,header').forEach(el=>layout.observe(el));
   hardware?.useScrollTrigger(ScrollTrigger);bus?.useScrollTrigger(ScrollTrigger);
   if(module){
-    lenis=new module.default({autoRaf:false,autoResize:false,lerp:.095,smoothWheel:true,syncTouch:false,anchors:true});
+    lenis=new module.default({autoRaf:false,autoResize:false,lerp:.095,smoothWheel:true,syncTouch:false,anchors:{offset:-96}});
     lenis.on('scroll',ScrollTrigger.update);
     gsap.ticker.lagSmoothing(0);gsap.ticker.add(seconds=>lenis.raf(seconds*1000),false,true);
   }
