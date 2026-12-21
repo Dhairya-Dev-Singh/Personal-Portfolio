@@ -65,3 +65,8 @@ The contact form uses the public Web3Forms access key in `contact.html`. Do not 
 ## Review
 
 Check mobile, desktop, keyboard navigation, reduced motion, the project controls, contact form and résumé. Confirm real form delivery separately.
+
+## Project links
+
+The [VTOL project](https://coral-beaver-986507.hostingersite.com/), [Morbido Infratech](http://morbidoinfratech.com/) and [Patels repository](https://github.com/Dhairya-Dev-Singh/Patels) are linked directly from their project cards.
+
