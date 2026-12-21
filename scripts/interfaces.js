@@ -97,7 +97,7 @@ function initInquiry(form){
 
 
 document.querySelectorAll('.mockup').forEach(initMockup);
-initInquiry(document.getElementById('inquiry'));
+if(document.getElementById('inquiry'))initInquiry(document.getElementById('inquiry'));
 
 // Request just the visible tab. A missing image leaves the CSS mockup intact.
 const screenshots=new IntersectionObserver(entries=>{

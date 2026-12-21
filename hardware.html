@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f0e">
+  <title>Hardware & Robotics | Dhairya Dev Singh</title>
+  <meta name="description" content="Dhairya Dev Singh, a CSE and AI student at Newton School of Technology in Bengaluru, builds robots, autonomous systems and web applications.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/hardware.css">
+  <link rel="stylesheet" href="styles/sections.css">
+  <link rel="stylesheet" href="styles/journey.css">
+  <script defer src="scripts/project-scenes.js"></script>
+  <script defer src="scripts/hardware.js"></script>
+  <script defer src="scripts/interfaces.js"></script>
+  <script defer src="scripts/main.js"></script>
+</head>
+<body id="top" class="inner-page">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 10 5.5v10L12 23 2 17.5v-10zM2 7.5 12 13l10-5.5M12 13v10"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="index.html" aria-label="Dhairya.dev home">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 4h16l11 11v7L22 32H5V20h6v6h8l7-7v-2l-7-7h-8v5H5z" fill="currentColor" stroke="none"/><circle cx="17" cy="18" r="2.7" fill="currentColor"/></svg>
+      <span>DHAIRYA<span class="dot">.</span>DEV</span>
+    </a>
+    <nav id="navigation" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="hardware.html" aria-current="page">Hardware</a>
+      <a href="software.html">Software</a>
+      <a href="research.html">Research</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="actions">
+      <span class="progress"><i></i><span id="percent">00%</span></span>
+      <a class="resume" href="assets/Dhairya-Dev-Singh-Resume.pdf" download><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg><span>Download </span>Resume</a>
+      <button id="menu" aria-expanded="false" aria-label="Toggle navigation" aria-controls="navigation"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
+    </div>
+    <div class="track"></div>
+  </header>
+  <main>
+    <div class="page-intro"><a class="back-link" href="index.html">← Home</a><div class="journey-eyebrow">Engineering / Hardware</div><h1>Intelligence <em>in motion.</em></h1><p>Autonomous systems, perception and flight engineering.</p></div>
+    <section id="hardware" aria-labelledby="hardware-title">
+      <div class="label">02 &nbsp; / &nbsp; Projects</div>
+      <h2 id="hardware-title">Hardware &amp; Robotics<span class="dot">.</span></h2>
+      <div class="circuit">
+        <svg class="routing" aria-hidden="true">
+          <path class="unlit"/><path class="current"/><g class="sockets"></g>
+          <circle class="spark" r="3.5"/>
+        </svg>
+
+        <article class="project" id="uamc">
+          <div class="instrument">
+            <canvas data-view="lane" data-model="assets/uamc.glb" aria-label="Wireframe car with a scanning lane grid"></canvas>
+            <span>01 &nbsp; / &nbsp; Lane scan</span>
+            <button type="button" class="simulate" aria-label="Pause lane scan" aria-pressed="false"></button>
+          </div>
+          <div class="spec">
+            <div class="distinction">Semifinalist · Techfest, IIT Bombay</div>
+            <h3>UAMC Autonomous Car</h3>
+            <div class="role">Computer Vision &amp; Embedded Systems</div>
+            <p>I built an OpenCV dry-run dashboard to estimate white lane markings and inspect depth in real time. I verified serial communication between the vision pipeline and an ESP32. Closed-loop motor control and obstacle stopping are in progress.</p>
+            <ul class="pins" aria-label="Technologies"><li>OpenCV</li><li>Python</li><li>ESP32</li><li>Serial</li></ul>
+          </div>
+        </article>
+
+        <article class="project" id="vayu">
+          <div class="instrument">
+            <canvas data-view="flow" data-model="assets/vayu.glb" aria-label="VTOL cargo drone with illustrative airflow streamlines"></canvas>
+            <span>02 &nbsp; / &nbsp; Airflow study</span>
+            <button type="button" class="simulate" aria-label="Pause airflow" aria-pressed="false"></button>
+          </div>
+          <div class="spec">
+            <div class="distinction">Simulation Lead · NST Build Week</div>
+            <h3>Project VAYU <span>— VTOL Cargo Drone</span></h3>
+            <div class="role">CAD &amp; CFD Simulation Lead</div>
+            <p>I modelled a VTOL cargo drone in FreeCAD, ran airflow simulations in OpenFOAM and examined the results in ParaView. I also built interactive 3D web simulations to show the transition from vertical lift to forward flight.</p>
+            <ul class="pins" aria-label="Technologies"><li>FreeCAD</li><li>OpenFOAM</li><li>ParaView</li><li>3D Sim</li></ul>
+          </div>
+        </article>
+
+        <article class="project" id="zenith">
+          <div class="instrument architecture">
+            <span>03 &nbsp; / &nbsp; Signal paths</span>
+            <button type="button" class="simulate" aria-label="Pause signals" aria-pressed="false"></button>
+            <div class="bus" role="group" aria-label="Select a component to inspect its role">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M25 20H75V80H25"/>
+              </svg>
+              <i></i><i></i><i></i>
+              <button type="button" data-chip="gnss" aria-pressed="false">GNSS</button>
+              <button type="button" data-chip="pilot" aria-pressed="false">CubePilot</button>
+              <button type="button" data-chip="jetson" aria-pressed="true">NVIDIA Jetson</button>
+              <button type="button" data-chip="yolo" aria-pressed="false">YOLO</button>
+            </div>
+            <output aria-live="polite">Jetson runs the vision pipeline and exchanges flight data with CubePilot over ROS 2.</output>
+          </div>
+          <div class="spec">
+            <div class="distinction">Concept · Smart India Hackathon 2026</div>
+            <h3>Zenith <span>— Autonomous Rescue Drone</span></h3>
+            <div class="role">System Architecture</div>
+            <p>I designed an onboard system for a disaster-response drone to map hazards and locate survivors. The concept pairs Jetson-based vision with CubePilot flight control and GNSS positioning.</p>
+            <ul class="pins" aria-label="Proposed stack"><li>Jetson</li><li>CubePilot</li><li>ROS 2</li><li>YOLO</li><li>GNSS</li></ul>
+          </div>
+        </article>
+
+
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="footer-brand" href="index.html">DHAIRYA.DEV</a><span>© 2026 Dhairya Dev Singh</span><div><a href="contact.html">Get in touch ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

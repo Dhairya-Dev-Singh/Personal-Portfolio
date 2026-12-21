@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f0e">
+  <title>Software & AI | Dhairya Dev Singh</title>
+  <meta name="description" content="Dhairya Dev Singh, a CSE and AI student at Newton School of Technology in Bengaluru, builds robots, autonomous systems and web applications.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/hardware.css">
+  <link rel="stylesheet" href="styles/sections.css">
+  <link rel="stylesheet" href="styles/journey.css">
+  <script defer src="scripts/project-scenes.js"></script>
+  <script defer src="scripts/hardware.js"></script>
+  <script defer src="scripts/interfaces.js"></script>
+  <script defer src="scripts/main.js"></script>
+</head>
+<body id="top" class="inner-page">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 10 5.5v10L12 23 2 17.5v-10zM2 7.5 12 13l10-5.5M12 13v10"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="index.html" aria-label="Dhairya.dev home">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 4h16l11 11v7L22 32H5V20h6v6h8l7-7v-2l-7-7h-8v5H5z" fill="currentColor" stroke="none"/><circle cx="17" cy="18" r="2.7" fill="currentColor"/></svg>
+      <span>DHAIRYA<span class="dot">.</span>DEV</span>
+    </a>
+    <nav id="navigation" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="hardware.html">Hardware</a>
+      <a href="software.html" aria-current="page">Software</a>
+      <a href="research.html">Research</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="actions">
+      <span class="progress"><i></i><span id="percent">00%</span></span>
+      <a class="resume" href="assets/Dhairya-Dev-Singh-Resume.pdf" download><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg><span>Download </span>Resume</a>
+      <button id="menu" aria-expanded="false" aria-label="Toggle navigation" aria-controls="navigation"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
+    </div>
+    <div class="track"></div>
+  </header>
+  <main>
+    <div class="page-intro"><a class="back-link" href="index.html">← Home</a><div class="journey-eyebrow">Engineering / Software</div><h1>Ideas into <em>interfaces.</em></h1><p>Digital products, AI learning tools and real-world applications.</p></div>
+    <section id="software" class="section" aria-labelledby="software-title">
+      <div class="data-line" aria-hidden="true"></div>
+      <div class="section-heading">
+        <div class="label">03 &nbsp; / &nbsp; Software &amp; Cloud</div>
+        <h2 id="software-title">Software &amp;<br>Digital Interfaces<span>.</span></h2>
+      </div>
+      <!-- WHAT THIS DOES: Open the standalone teaching playground on this site. -->
+      <article class="playground-feature" id="llm-playground">
+        <div class="app-copy">
+          <div class="label">Interactive lab &nbsp; / &nbsp; 2026</div>
+          <h3>LLM Playground</h3>
+          <p>I built a prompt lab for first-year engineering students. Change one example, run the prompt again and see how the answer, latency and token count change.</p>
+          <div class="featured-links"><a href="https://llm-playground-omega-ruddy.vercel.app/" target="_blank" rel="noopener">Open playground ↗</a><a href="https://github.com/Dhairya-Dev-Singh/LLM-Playground" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+        <div class="prompt-preview" aria-label="Example sentiment prompt">
+          <b>FEW-SHOT (2)</b>
+          <div>“Sounds amazing.” <span>→ Positive</span></div>
+          <div>“Battery died.” <span>→ Negative</span></div>
+          <div>“I'd buy it again.” <span>→ <i></i></span></div>
+        </div>
+      </article>
+      <div class="featured-projects" aria-label="Featured learning projects">
+        <article class="featured-card">
+          <div class="featured-index">Interactive learning</div>
+          <h3>LLM Pipeline Explorer</h3>
+          <p>A visual teaching tool for exploring tokenization, embeddings and the language model pipeline.</p>
+          <div class="featured-links">
+            <a href="https://llm-pipeline-explorer-red-phi.vercel.app/" target="_blank" rel="noopener">Open live project ↗</a>
+            <a href="https://github.com/Dhairya-Dev-Singh/llm-pipeline-explorer" target="_blank" rel="noopener">View source on GitHub ↗</a>
+          </div>
+        </article>
+
+      </div>
+      <div class="apps">
+        <article class="app-card">
+          <div class="mockup patels" role="group" aria-label="Patels app mockup with sample data">
+            <div class="phone">
+              <div class="app-brand">Patels <small>Wholesale</small></div>
+              <div class="switcher">
+                <button type="button" aria-pressed="true" aria-controls="inventory">Inventory</button>
+                <button type="button" aria-pressed="false" aria-controls="orders">Orders</button>
+              </div>
+              <div id="inventory" data-preview="assets/patels-inventory.webp" class="mobile-screen">
+                <small>Available stock</small>
+                <div><b>Brown rice</b><span>120 bags</span></div>
+                <div><b>Wheat flour</b><span>85 bags</span></div>
+                <div><b>Sunflower oil</b><span>64 cases</span></div>
+                <div><b>Chickpeas</b><span>92 bags</span></div>
+              </div>
+              <div id="orders" data-preview="assets/patels-orders.webp" class="mobile-screen" hidden>
+                <small>Recent orders</small>
+                <div><b>#1042</b><span>Packing</span></div>
+                <div><b>#1041</b><span>Shipped</span></div>
+                <div><b>#1040</b><span>Delivered</span></div>
+                <div><b>#1039</b><span>Delivered</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="app-copy">
+            <div class="label">Lead Architect &nbsp; / &nbsp; 2026</div>
+            <h3>Patels <span>— B2B E-commerce Application</span></h3>
+            <p>I built a wholesale Android app where buyers can check stock and track orders. Firebase keeps inventory and order updates in sync across devices.</p>
+            <div class="stack">Kotlin · Jetpack Compose · Firebase</div>
+          </div>
+        </article>
+        <article class="app-card">
+          <div class="mockup freelance" role="group" aria-label="Illustrative client website and automation previews">
+            <div class="browser">
+              <div class="switcher">
+                <i aria-hidden="true"></i>
+                <button type="button" aria-pressed="true" aria-controls="solar">Solar</button>
+                <button type="button" aria-pressed="false" aria-controls="detailing">Detailing</button>
+                <button type="button" aria-pressed="false" aria-controls="certificate">PDF</button>
+              </div>
+              <div class="web-screen" id="solar" data-preview="assets/morbido.webp">
+                <b>☀ &nbsp; Morbido Infratech</b>
+                <strong>Power from<br>your rooftop.</strong>
+                <i aria-hidden="true"></i>
+              </div>
+              <div class="web-screen" id="detailing" data-preview="assets/car-detailing.webp" hidden>
+                <b>Auto detailing</b><strong>Paint correction<br>&amp; ceramic care.</strong>
+                <svg viewBox="0 0 340 80" aria-hidden="true"><path d="M8 65Q6 39 30 32L89 25 131 6Q168 -4 212 7L261 29 302 39Q329 45 331 66H297M235 67H105M42 67H8M91 27L221 29M170 6L165 27"/><circle cx="73" cy="61" r="21"/><circle cx="266" cy="61" r="21"/></svg>
+              </div>
+              <div class="web-screen" id="certificate" data-preview="assets/certificate.webp" hidden>
+                <b>Certificate of participation</b>
+                <strong>Sample recipient</strong>
+                <span>Generated with Python &amp; ReportLab</span>
+              </div>
+            </div>
+          </div>
+          <div class="app-copy">
+            <div class="label">Freelance &nbsp; / &nbsp; Client projects</div>
+            <h3>Freelance Web &amp; Automation</h3>
+            <p>I built responsive websites for Morbido Infratech, a solar company, and a car-detailing business, with Web3Forms for enquiries. I also automated PDF certificate generation with Python and ReportLab.</p>
+            <div class="stack">HTML · CSS · Web3Forms · Python · ReportLab</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer"><a class="footer-brand" href="index.html">DHAIRYA.DEV</a><span>© 2026 Dhairya Dev Singh</span><div><a href="contact.html">Get in touch ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

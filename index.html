@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0f0e">
-  <title>Dhairya Dev Singh • Robotics & Computer Vision</title>
+  <title>Engineering the future | Dhairya Dev Singh</title>
   <meta name="description" content="Dhairya Dev Singh, a CSE and AI student at Newton School of Technology in Bengaluru, builds robots, autonomous systems and web applications.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,31 +12,31 @@
   <link rel="stylesheet" href="styles/style.css">
   <link rel="stylesheet" href="styles/hardware.css">
   <link rel="stylesheet" href="styles/sections.css">
-  <script defer src="scripts/assembly.js"></script>
+  <link rel="stylesheet" href="styles/journey.css">
+  <script defer src="scripts/journey.js"></script>
   <script defer src="scripts/project-scenes.js"></script>
   <script defer src="scripts/hardware.js"></script>
   <script defer src="scripts/interfaces.js"></script>
   <script defer src="scripts/main.js"></script>
 </head>
-<body>
+<body id="top" class="home-page">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 10 5.5v10L12 23 2 17.5v-10zM2 7.5 12 13l10-5.5M12 13v10"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
   </svg>
   <header>
-    <a class="brand" href="#profile" aria-label="Dhairya.dev home">
+    <a class="brand" href="index.html" aria-label="Dhairya.dev home">
       <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 4h16l11 11v7L22 32H5V20h6v6h8l7-7v-2l-7-7h-8v5H5z" fill="currentColor" stroke="none"/><circle cx="17" cy="18" r="2.7" fill="currentColor"/></svg>
-      <span>DHAIRYA<span class="dot">.</span>DEV</span><small>// REV 2.6</small>
+      <span>DHAIRYA<span class="dot">.</span>DEV</span>
     </a>
     <nav id="navigation" aria-label="Main">
-      <a href="#cad">CAD &amp; Profile</a>
-      <a href="#hardware">Hardware</a>
-      <a href="#software">Software</a>
-      <a href="#research">R&amp;D</a>
-      <a href="#awards">Awards</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="hardware.html">Hardware</a>
+      <a href="software.html">Software</a>
+      <a href="research.html">Research</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
     </nav>
     <div class="actions">
       <span class="progress"><i></i><span id="percent">00%</span></span>
@@ -46,16 +46,21 @@
     <div class="track"></div>
   </header>
   <main>
-    <section id="profile" aria-label="Profile">
-      <div class="scene" aria-hidden="true">
-        <canvas id="board"></canvas><canvas id="signals"></canvas>
-        <div class="model"><canvas id="package"></canvas></div>
-      </div>
-      <div class="intro">
-        <div class="status reveal"><b></b><span>System online</span><i></i></div>
-        <h1 aria-label="Dhairya Dev Singh"><span>Dhairya Dev</span><br><span>Singh</span><em>.</em></h1>
-        <h2 class="reveal">Robotics, Computer Vision &amp;<br>Autonomous Systems Engineer</h2>
-        <p class="reveal">B.Tech CSE &amp; AI @ Newton School of Technology<br><span>(S-VYASA Campus, Bengaluru).</span></p>
+    <section id="profile" aria-label="An interactive engineering journey">
+      <div class="journey-stage">
+        <div class="journey-sky" aria-hidden="true"></div>
+        <div class="journey-world" aria-hidden="true">
+          <canvas id="journey-canvas"></canvas>
+          <div class="world-fallback"><div class="planet"></div><div class="orbit"></div></div>
+        </div>
+        <div class="journey-vignette" aria-hidden="true"></div>
+        <div class="journey-copy">
+          <article class="journey-chapter active" data-chapter="0">
+            <div class="journey-eyebrow">Dhairya Dev Singh · Portfolio</div>
+            <h1>Engineering<br><em>the future.</em></h1>
+            <p class="journey-lede">Robotics, computer vision and autonomous systems.</p>
+            <p>B.Tech CSE &amp; AI · Newton School of Technology, Bengaluru</p>
+            <div class="journey-cta"><button type="button" class="journey-primary" data-stop="1">Explore my work <span>↓</span></button><a href="assets/Dhairya-Dev-Singh-Resume.pdf" download>Résumé ↗</a></div>
         <div class="social reveal">
           <a href="https://github.com/Dhairya-Dev-Singh" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.4 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.6 3.3-1.2 3.3-1.2.7 1.6.3 2.8.2 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.5 5.8.5.4.9 1.1.9 2.1v3.4c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>
@@ -65,276 +70,46 @@
             LinkedIn<svg><use href="#arrow"/></svg></a>
           <a href="mailto:dhairyadevsingh1@gmail.com"><svg><use href="#mail"/></svg>Email<svg><use href="#arrow"/></svg></a>
         </div>
-      </div>
-      <div class="base">
-        <a class="scroll" href="#cad"><svg viewBox="0 0 24 24"><path d="M12 2v19M5 14l7 7 7-7"/></svg>Scroll to explore</a>
-        <div class="views" role="group" aria-label="Processor display">
-          <button id="solid" aria-pressed="true"><svg><use href="#cube"/></svg>Solid</button>
-          <button id="wire" aria-pressed="false"><svg viewBox="0 0 24 24"><use href="#cube"/><path d="M12 2v10L2 17.5M12 12l10 5.5M2 7.5l10 15 10-15z"/></svg>Wireframe</button>
-          <button id="pause" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+          </article>
+          <article class="journey-chapter" data-chapter="1" hidden>
+            <div class="journey-eyebrow">Robotics &amp; perception</div>
+            <h2>Intelligence<br><em>in motion.</em></h2>
+            <p class="journey-lede">UAMC Autonomous Car</p>
+            <p>Computer vision for lane tracking and depth inspection, with an ESP32 embedded control pipeline.</p>
+            <div class="journey-cta"><a class="journey-primary" href="hardware.html#uamc">Explore the car ↗</a><button type="button" data-stop="2">Next chapter →</button></div>
+          </article>
+          <article class="journey-chapter" data-chapter="2" hidden>
+            <div class="journey-eyebrow">Aerodynamics &amp; autonomous flight</div>
+            <h2>Built to<br><em>take flight.</em></h2>
+            <p class="journey-lede">Project VAYU &amp; Zenith</p>
+            <p>CAD, airflow simulation and intelligent aerial systems for cargo transport and rescue.</p>
+            <div class="journey-cta"><a class="journey-primary" href="hardware.html#vayu">Explore flight projects ↗</a><button type="button" data-stop="3">Next chapter →</button></div>
+          </article>
+          <article class="journey-chapter" data-chapter="3" hidden>
+            <div class="journey-eyebrow">AI &amp; software development</div>
+            <h2>Ideas into<br><em>interfaces.</em></h2>
+            <p class="journey-lede">LLM tools and digital products</p>
+            <p>Interactive AI learning experiences, applications and software that connects ideas with actual use.</p>
+            <div class="journey-cta"><a class="journey-primary" href="software.html">Explore software ↗</a><a href="#explore">All projects ↓</a></div>
+          </article>
+        </div>
+        <div class="world-caption" aria-hidden="true"><span id="world-label">Mechanical research</span><small>Illustrative 3D environment</small></div>
+        <div class="journey-navigation">
+          <div class="journey-stops" role="group" aria-label="Jump to a journey chapter">
+            <button type="button" data-stop="0" aria-current="step"><i></i><span>Start</span></button>
+            <button type="button" data-stop="1"><i></i><span>Robotics</span></button>
+            <button type="button" data-stop="2"><i></i><span>Flight</span></button>
+            <button type="button" data-stop="3"><i></i><span>AI</span></button>
+          </div>
+          <div class="journey-controls">
+            <button type="button" id="motion-toggle" aria-pressed="false">Pause motion</button>
+            <a href="#explore" class="skip-journey">Skip to projects ↓</a>
+          </div>
         </div>
       </div>
     </section>
-    <section id="cad">
-      <article>
-        <svg class="draft" viewBox="0 0 260 240" aria-hidden="true">
-          <g transform="translate(130 116) scale(1 .65)" id="drawing"></g>
-        </svg>
-        <div><div class="label">01 &nbsp; / &nbsp; Engineering overview</div>
-          <h2>CAD &amp; Mechanical Design</h2>
-          <p>Beyond software and AI, I bring strong hands-on proficiency in 3D CAD modelling and mechanical design using <strong>Autodesk Fusion</strong> and <strong>FreeCAD</strong>. From structural robot chassis and reinforced multi-part assemblies to aerodynamic VTOL drone frames validated through <strong>OpenFOAM</strong> and <strong>ParaView</strong> CFD simulations, I design hardware with precision, manufacturability, and real-world mechanical tolerances in mind.</p>
-        </div>
-      </article>
-    </section>
-    <section id="hardware" aria-labelledby="hardware-title">
-      <div class="label">02 &nbsp; / &nbsp; Projects</div>
-      <h2 id="hardware-title">Hardware &amp; Robotics<span class="dot">.</span></h2>
-      <div class="circuit">
-        <svg class="routing" aria-hidden="true">
-          <path class="unlit"/><path class="current"/><g class="sockets"></g>
-          <circle class="spark" r="3.5"/>
-        </svg>
-
-        <article class="project" id="uamc">
-          <div class="instrument">
-            <canvas data-view="lane" data-model="assets/uamc.glb" aria-label="Wireframe car with a scanning lane grid"></canvas>
-            <span>01 &nbsp; / &nbsp; Lane scan</span>
-            <button type="button" class="simulate" aria-label="Pause lane scan" aria-pressed="false"></button>
-          </div>
-          <div class="spec">
-            <div class="distinction">Semifinalist · Techfest, IIT Bombay</div>
-            <h3>UAMC Autonomous Car</h3>
-            <div class="role">Computer Vision &amp; Embedded Systems</div>
-            <p>I built an OpenCV dry-run dashboard to estimate white lane markings and inspect depth in real time. I verified serial communication between the vision pipeline and an ESP32. Closed-loop motor control and obstacle stopping are in progress.</p>
-            <ul class="pins" aria-label="Technologies"><li>OpenCV</li><li>Python</li><li>ESP32</li><li>Serial</li></ul>
-          </div>
-        </article>
-
-        <article class="project" id="vayu">
-          <div class="instrument">
-            <canvas data-view="flow" data-model="assets/vayu.glb" aria-label="VTOL cargo drone with illustrative airflow streamlines"></canvas>
-            <span>02 &nbsp; / &nbsp; Airflow study</span>
-            <button type="button" class="simulate" aria-label="Pause airflow" aria-pressed="false"></button>
-          </div>
-          <div class="spec">
-            <div class="distinction">Simulation Lead · NST Build Week</div>
-            <h3>Project VAYU <span>— VTOL Cargo Drone</span></h3>
-            <div class="role">CAD &amp; CFD Simulation Lead</div>
-            <p>I modelled a VTOL cargo drone in FreeCAD, ran airflow simulations in OpenFOAM and examined the results in ParaView. I also built interactive 3D web simulations to show the transition from vertical lift to forward flight.</p>
-            <ul class="pins" aria-label="Technologies"><li>FreeCAD</li><li>OpenFOAM</li><li>ParaView</li><li>3D Sim</li></ul>
-          </div>
-        </article>
-
-        <article class="project" id="zenith">
-          <div class="instrument architecture">
-            <span>03 &nbsp; / &nbsp; Signal paths</span>
-            <button type="button" class="simulate" aria-label="Pause signals" aria-pressed="false"></button>
-            <div class="bus" role="group" aria-label="Select a component to inspect its role">
-              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M25 20H75V80H25"/>
-              </svg>
-              <i></i><i></i><i></i>
-              <button type="button" data-chip="gnss" aria-pressed="false">GNSS</button>
-              <button type="button" data-chip="pilot" aria-pressed="false">CubePilot</button>
-              <button type="button" data-chip="jetson" aria-pressed="true">NVIDIA Jetson</button>
-              <button type="button" data-chip="yolo" aria-pressed="false">YOLO</button>
-            </div>
-            <output aria-live="polite">Jetson runs the vision pipeline and exchanges flight data with CubePilot over ROS 2.</output>
-          </div>
-          <div class="spec">
-            <div class="distinction">Concept · Smart India Hackathon 2026</div>
-            <h3>Zenith <span>— Autonomous Rescue Drone</span></h3>
-            <div class="role">System Architecture</div>
-            <p>I designed an onboard system for a disaster-response drone to map hazards and locate survivors. The concept pairs Jetson-based vision with CubePilot flight control and GNSS positioning.</p>
-            <ul class="pins" aria-label="Proposed stack"><li>Jetson</li><li>CubePilot</li><li>ROS 2</li><li>YOLO</li><li>GNSS</li></ul>
-          </div>
-        </article>
-
-        <article class="project footprint" id="research">
-          <div class="spec">
-            <div class="distinction">04 &nbsp; / &nbsp; In progress</div>
-            <h3>R&amp;D Lab</h3>
-            <ul class="lab-list">
-              <li><h4>Human Bionic Arm</h4><p>Mechanical design and system architecture for an assistive arm.</p></li>
-              <li><h4>Computer-Vision-Controlled Hexapod Arm</h4><p>Vision-guided actuation across multiple degrees of freedom.</p></li>
-              <li><h4>Tech startup</h4><p>An early-stage startup initiative.</p></li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </section>
-    <section id="software" class="section" aria-labelledby="software-title">
-      <div class="data-line" aria-hidden="true"></div>
-      <div class="section-heading">
-        <div class="label">03 &nbsp; / &nbsp; Software &amp; Cloud</div>
-        <h2 id="software-title">Software &amp;<br>Digital Interfaces<span>.</span></h2>
-      </div>
-      <!-- WHAT THIS DOES: Open the standalone teaching playground on this site. -->
-      <article class="playground-feature" id="llm-playground">
-        <div class="app-copy">
-          <div class="label">Interactive lab &nbsp; / &nbsp; 2026</div>
-          <h3>LLM Playground</h3>
-          <p>I built a prompt lab for first-year engineering students. Change one example, run the prompt again and see how the answer, latency and token count change.</p>
-          <a href="https://llm-playground-omega-ruddy.vercel.app/" target="_blank" rel="noopener">Open playground <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-        <div class="prompt-preview" aria-label="Example sentiment prompt">
-          <b>FEW-SHOT (2)</b>
-          <div>“Sounds amazing.” <span>→ Positive</span></div>
-          <div>“Battery died.” <span>→ Negative</span></div>
-          <div>“I'd buy it again.” <span>→ <i></i></span></div>
-        </div>
-      </article>
-      <div class="featured-projects" aria-label="Featured learning projects">
-        <article class="featured-card">
-          <div class="featured-index">01 / INTERACTIVE LEARNING</div>
-          <h3>LLM Pipeline Explorer</h3>
-          <p>A visual teaching tool for exploring tokenization, embeddings and the language model pipeline.</p>
-          <div class="featured-links">
-            <a href="https://llm-pipeline-explorer-red-phi.vercel.app/" target="_blank" rel="noopener">Open live project ↗</a>
-            <a href="https://github.com/Dhairya-Dev-Singh/llm-pipeline-explorer" target="_blank" rel="noopener">View source on GitHub ↗</a>
-          </div>
-        </article>
-        <article class="featured-card">
-          <div class="featured-index">02 / AI DEVELOPMENT</div>
-          <h3>LLM Playground</h3>
-          <p>A browser-based LLM playground with streaming Groq responses, prompt analysis and model tools.</p>
-          <div class="featured-links">
-            <a href="https://llm-playground-omega-ruddy.vercel.app/" target="_blank" rel="noopener">Open live project ↗</a>
-            <a href="https://github.com/Dhairya-Dev-Singh/LLM-Playground" target="_blank" rel="noopener">View source on GitHub ↗</a>
-          </div>
-        </article>
-      </div>
-      <div class="apps">
-        <article class="app-card">
-          <div class="mockup patels" role="group" aria-label="Patels app mockup with sample data">
-            <div class="phone">
-              <div class="app-brand">Patels <small>Wholesale</small></div>
-              <div class="switcher">
-                <button type="button" aria-pressed="true" aria-controls="inventory">Inventory</button>
-                <button type="button" aria-pressed="false" aria-controls="orders">Orders</button>
-              </div>
-              <div id="inventory" data-preview="assets/patels-inventory.webp" class="mobile-screen">
-                <small>Available stock</small>
-                <div><b>Brown rice</b><span>120 bags</span></div>
-                <div><b>Wheat flour</b><span>85 bags</span></div>
-                <div><b>Sunflower oil</b><span>64 cases</span></div>
-                <div><b>Chickpeas</b><span>92 bags</span></div>
-              </div>
-              <div id="orders" data-preview="assets/patels-orders.webp" class="mobile-screen" hidden>
-                <small>Recent orders</small>
-                <div><b>#1042</b><span>Packing</span></div>
-                <div><b>#1041</b><span>Shipped</span></div>
-                <div><b>#1040</b><span>Delivered</span></div>
-                <div><b>#1039</b><span>Delivered</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="app-copy">
-            <div class="label">Lead Architect &nbsp; / &nbsp; 2026</div>
-            <h3>Patels <span>— B2B E-commerce Application</span></h3>
-            <p>I built a wholesale Android app where buyers can check stock and track orders. Firebase keeps inventory and order updates in sync across devices.</p>
-            <div class="stack">Kotlin · Jetpack Compose · Firebase</div>
-          </div>
-        </article>
-        <article class="app-card">
-          <div class="mockup freelance" role="group" aria-label="Illustrative client website and automation previews">
-            <div class="browser">
-              <div class="switcher">
-                <i aria-hidden="true"></i>
-                <button type="button" aria-pressed="true" aria-controls="solar">Solar</button>
-                <button type="button" aria-pressed="false" aria-controls="detailing">Detailing</button>
-                <button type="button" aria-pressed="false" aria-controls="certificate">PDF</button>
-              </div>
-              <div class="web-screen" id="solar" data-preview="assets/morbido.webp">
-                <b>☀ &nbsp; Morbido Infratech</b>
-                <strong>Power from<br>your rooftop.</strong>
-                <i aria-hidden="true"></i>
-              </div>
-              <div class="web-screen" id="detailing" data-preview="assets/car-detailing.webp" hidden>
-                <b>Auto detailing</b><strong>Paint correction<br>&amp; ceramic care.</strong>
-                <svg viewBox="0 0 340 80" aria-hidden="true"><path d="M8 65Q6 39 30 32L89 25 131 6Q168 -4 212 7L261 29 302 39Q329 45 331 66H297M235 67H105M42 67H8M91 27L221 29M170 6L165 27"/><circle cx="73" cy="61" r="21"/><circle cx="266" cy="61" r="21"/></svg>
-              </div>
-              <div class="web-screen" id="certificate" data-preview="assets/certificate.webp" hidden>
-                <b>Certificate of participation</b>
-                <strong>Sample recipient</strong>
-                <span>Generated with Python &amp; ReportLab</span>
-              </div>
-            </div>
-          </div>
-          <div class="app-copy">
-            <div class="label">Freelance &nbsp; / &nbsp; Client projects</div>
-            <h3>Freelance Web &amp; Automation</h3>
-            <p>I built responsive websites for Morbido Infratech, a solar company, and a car-detailing business, with Web3Forms for enquiries. I also automated PDF certificate generation with Python and ReportLab.</p>
-            <div class="stack">HTML · CSS · Web3Forms · Python · ReportLab</div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="awards" class="section" aria-labelledby="awards-title">
-      <div class="label">04 &nbsp; / &nbsp; Beyond the lab</div>
-      <h2 id="awards-title">Awards &amp; Leadership<span>.</span></h2>
-      <div class="recognition">
-        <div>
-          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2q0 6 5 6M18 5h4q0 6-5 6M12 14v6m-5 1h10"/></svg>Awards &amp; Achievements</h3>
-          <ul>
-            <li><strong>2nd Place</strong>Yugaantar Robo Soccer Match</li>
-            <li><strong>Semifinalist</strong>UAMC · Techfest, IIT Bombay</li>
-            <li><strong>Published Student Guide</strong>Author of <cite>From First Timer to Floor Leader</cite>, a Model United Nations handbook.</li>
-            <li><strong>National Youth Parliament 2026</strong>Prepared bilingual parliamentary addresses as an Opposition MP.</li>
-            <li><strong>Competitive Programming</strong>20+ problems solved on Codeforces</li>
-          </ul>
-        </div>
-        <div>
-          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M1 21v-2q0-5 8-5t8 5v2M16 3a4 4 0 0 1 0 8M19 15q4 1 4 6"/></svg>Campus Ambassador &amp; Community</h3>
-          <ul>
-            <li><strong>Campus Ambassador <small>Current</small></strong>UDGAM’27 · IIT Guwahati</li>
-            <li><strong>Campus Ambassador</strong>Sanrakshan 2026 · IIM Lucknow, Noida Campus</li>
-            <li><strong>Event Anchoring</strong>Build Bengaluru (HackBriven) and Sakura Quest Lucknow Regional (Education Japan)</li>
-            <li><strong>Open Source</strong>Hacktoberfest volunteer</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="label">05 &nbsp; / &nbsp; Datasheet</div>
-      <h2 id="skills-title">Technical Skills Matrix<span>.</span></h2>
-      <dl class="matrix">
-        <div><dt>Programming &amp; Web</dt><dd>Python, Kotlin, HTML, CSS</dd></div>
-        <div><dt>CV &amp; Robotics</dt><dd>OpenCV, ROS 2, YOLO, Arduino, NVIDIA Jetson, CubePilot, GNSS</dd></div>
-        <div><dt>Simulation &amp; CAD</dt><dd>Autodesk Fusion, FreeCAD, OpenFOAM, ParaView, 3D Simulation</dd></div>
-        <div><dt>Tools</dt><dd>Firebase, Git, GitHub, Web3Forms, ReportLab</dd></div>
-        <div><dt>Leadership</dt><dd>Public Speaking, Event Hosting, Technical Communication</dd></div>
-      </dl>
-    </section>
+    <section id="explore" class="directory"><div class="journey-eyebrow">Explore the portfolio</div><h2>Choose a direction.</h2><div class="directory-grid"><a class="directory-card hardware" href="hardware.html"><div class="card-art" aria-hidden="true"><i></i><i></i><i></i></div><div><h3>Robotics & hardware</h3><p>Autonomous vehicles, computer vision and aerial systems.</p></div><span class="card-arrow">↗</span></a><a class="directory-card software" href="software.html"><div class="card-art" aria-hidden="true"><i></i><i></i><i></i></div><div><h3>Software & AI</h3><p>Interactive learning tools, mobile apps and digital experiences.</p></div><span class="card-arrow">↗</span></a><a class="directory-card research" href="research.html"><div class="card-art" aria-hidden="true"><i></i><i></i><i></i></div><div><h3>Research & CAD</h3><p>Mechanical design, simulation and experiments in progress.</p></div><span class="card-arrow">↗</span></a><a class="directory-card about" href="about.html"><div class="card-art" aria-hidden="true"><i></i><i></i><i></i></div><div><h3>About & achievements</h3><p>Education, technical skills, leadership and recognition.</p></div><span class="card-arrow">↗</span></a></div></section>
   </main>
-
-  <footer id="contact" class="section" aria-labelledby="contact-title">
-    <div class="connect">
-      <div>
-        <div class="label">06 &nbsp; / &nbsp; Contact</div>
-        <h2 id="contact-title">Connect <span>/</span> Pinout</h2>
-        <address>
-          <a href="mailto:dhairyadevsingh1@gmail.com"><span>Email</span>dhairyadevsingh1@gmail.com<svg><use href="#arrow"/></svg></a>
-          <a href="tel:+918601605504"><span>Phone</span>+91 8601605504<svg><use href="#arrow"/></svg></a>
-          <a href="https://github.com/Dhairya-Dev-Singh" target="_blank" rel="noopener"><span>GitHub</span>Dhairya-Dev-Singh<svg><use href="#arrow"/></svg></a>
-          <a href="https://www.linkedin.com/in/dhairya-dev-singh-0a46973a4/" target="_blank" rel="noopener"><span>LinkedIn</span>Dhairya Dev Singh<svg><use href="#arrow"/></svg></a>
-        </address>
-      </div>
-      <form id="inquiry" action="https://api.web3forms.com/submit" method="post">
-        <input type="hidden" name="access_key" value="65e27647-8c2a-49d3-853e-850e991e0127">
-        <input type="hidden" name="subject" value="New message from Dhairya.dev">
-        <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label>Name<input type="text" name="name" required maxlength="100" autocomplete="name"></label>
-        <label>Email<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
-        <label>Message<textarea name="message" required maxlength="2000" rows="5" data-lenis-prevent></textarea></label>
-        <button type="submit" disabled><span>Send message</span><svg><use href="#arrow"/></svg></button>
-        <div role="status" aria-live="polite"></div>
-        <noscript>Please use the email link to get in touch.</noscript>
-      </form>
-    </div>
-    <div class="end-line"><span>© 2026 Dhairya Dev Singh</span><a href="#profile">Back to top ↑</a></div>
-  </footer>
+  <footer class="site-footer"><a class="footer-brand" href="index.html">DHAIRYA.DEV</a><span>© 2026 Dhairya Dev Singh</span><div><a href="contact.html">Get in touch ↗</a><a href="#top">Back to top ↑</a></div></footer>
 </body>
 </html>
