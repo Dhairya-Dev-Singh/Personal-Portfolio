@@ -20,10 +20,10 @@ A six-page engineering portfolio combining a moonlit observatory and selectable 
 
 ## Design and motion
 
-The original observatory illustration is in `assets/observatory.webp`. The 3D workbench uses procedural Three.js models, pointer picking and keyboard-accessible links. The owl opens Contact. A short emblem reveal, mist, sparks and cross-document View Transitions respect reduced motion. Page transitions depend on browser support.
+The original observatory illustration is in `assets/observatory.webp`. The 3D workbench uses procedural Three.js models, pointer picking and keyboard-accessible links. The owl opens Contact. Two banks of mist cover the screen before internal navigation and part as the destination appears. A scroll-driven zoom reveals project shortcuts in the observatory. Reduced motion disables the fog transition and scroll sequence. Page transitions depend on browser support.
 
 - Search with Ctrl/Command + K or the magnifying glass. Type a project, skill or achievement, then use the arrow keys and Enter.
-- The grid button switches between candlelight and blueprint palettes. The equalizer starts an original Web Audio composition. Sound is opt-in and may need another gesture after navigation.
+- The grid button switches between candlelight and blueprint palettes. The equalizer opens the requested track in a visible, opt-in YouTube player. Closing it or navigating away ends playback. A direct YouTube link is included if playback is restricted.
 - On Hardware, switch the VAYU airflow display between hover, transition and forward flight. The visualization is qualitative and links to the [original simulator](https://coral-beaver-986507.hostingersite.com/Simulator/Simulator.html).
 - On Research, scroll or drag the slider to separate the illustrated bearing components. The ACCBI-2 wireframe remains a separate model.
 - On About, explore milestones by event year. Records without a confirmed date have a separate group.
@@ -57,6 +57,8 @@ Place these files in `assets/` to replace the existing project visual placeholde
 The optional GLB files should be uncompressed, self-contained glTF 2.0 binary exports, Y up, nose toward +X. The hero remains completely procedural. Existing visualizations and CSS previews remain available if optional assets are absent. The public résumé is located in `assets/Dhairya-Dev-Singh-Resume.pdf`.
 
 ## Source structure
+
+- `scripts/veil.js`, `styles/veil.css`, `assets/clouds.svg` — cloud transitions, room exploration and YouTube player
 
 - `scripts/atelier.js` and `styles/atelier.css` — visual themes, transitions, search, soundtrack, timeline and CAD controls
 

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" preserveAspectRatio="none">
+  <filter id="cloud" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".009 .013" numOctaves="5" seed="32" result="noise"/>
+    <feColorMatrix type="matrix" values="1.5 0 0 0 -.44  1.6 0 0 0 -.40  1.65 0 0 0 -.38  0 0 0 0 1"/>
+  </filter>
+  <rect width="640" height="480" fill="#405459" filter="url(#cloud)"/>
+</svg>

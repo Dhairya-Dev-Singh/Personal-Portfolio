@@ -1,12 +1,6 @@
 (() => {
   const one=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
   const html=document.documentElement;
-  const seal=one('.seal');
-  if(seal){
-    const cover=new Image();
-    cover.src='assets/observatory.webp';
-    cover.decode().catch(()=>{}).finally(()=>seal.classList.add('ready'));
-  }
   const theme=one('.theme-key');
   function setTheme(){
     const on=html.classList.contains('blueprint');
@@ -34,7 +28,7 @@
     ['Awards & leadership','about.html#awards','achievements Yugaantar robo soccer 2nd place techfest semifinalist MUN From First Timer to Floor Leader author codeforces Hacktoberfest event hosting Build Bengaluru Sakura Quest'],
     ['Technical skills','about.html#skills','Python kotlin HTML CSS opencv ros 2 yolo arduino NVIDIA jetson cubepilot gnss autodesk fusion freecad openfoam paraview firebase git github web3forms reportlab communication speaking leadership'],
     ['About Dhairya','about.html','education university college Newton School of Technology Bengaluru'],
-    ['Contact','contact.html#contact','email phone linkedin github letter'],
+    ['Contact','contact.html#contact','email phone linkedin github letter internships freelance availability'],
     ['Résumé','assets/Dhairya-Dev-Singh-Resume.pdf','resume cv download']
   ];
   const dialog=document.createElement('dialog');dialog.id='catalog';dialog.setAttribute('aria-label','Engineering terminal');
@@ -74,48 +68,11 @@
     if(dialog.open&&['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();highlight(current+(e.key==='ArrowUp'?-1:1))}
   });
 
-  // An original, quiet eight-bar celesta phrase with a sustained string-like pad.
-  const music=one('.music-key');
-  let audio,master,timer,beat=0,playing=false;
-  const tune=[74,81,77,null,76,72,69,null,70,74,79,77,null,74,69,65,67,null,72,76,79,null,74,72,69,65,64,67,69,null,62,null];
-  function note(midi,level,length,pad=false){
-    const now=audio.currentTime;
-    for(const [multiple,volume] of (pad?[[1,1],[1.003,.45],[2,.18]]:[[1,1],[2,.25],[3.01,.07]])){
-      const osc=audio.createOscillator(),g=audio.createGain();
-      osc.frequency.value=440*2**((midi-69)/12)*multiple;
-      g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(level*volume,now+(pad ? .7 : .022));
-      g.gain.exponentialRampToValueAtTime(.0001,now+length);
-      osc.connect(g).connect(master);osc.start();osc.stop(now+length+.03);
+  addEventListener('pageshow',e=>{
+    if(e.persisted){
+      try{html.classList.toggle('blueprint',localStorage.getItem('dds-theme')==='blueprint');setTheme()}catch{}
     }
-  }
-  function tick(){
-    if(!playing||document.hidden||audio.state!=='running')return;
-    if(beat%4===0){const bass=[38,41,43,46,36,40,33,38][beat/4];note(bass,.07,3.5,true);note(bass+7,.026,3.2,true)}
-    if(tune[beat])note(tune[beat],.068,2.7);
-    beat=(beat+1)%tune.length;
-    try{sessionStorage.setItem('dds-beat',String(beat))}catch{}
-  }
-  function label(){
-    music.title=playing?'Pause music':'Play music';
-    music.setAttribute('aria-label',music.title);music.setAttribute('aria-pressed',String(playing));
-  }
-  function sound(on){
-    if(!audio){
-      audio=new AudioContext();master=audio.createGain();master.gain.value=.55;master.connect(audio.destination);
-      try{beat=Number(sessionStorage.getItem('dds-beat'))%32}catch{}
-    }
-    clearInterval(timer);playing=on;label();
-    try{sessionStorage.setItem('dds-music',String(on))}catch{}
-    if(on){audio.resume().then(tick);timer=setInterval(tick,540)}else audio.suspend();
-  }
-  music.onclick=()=>sound(!playing);
-  try{if(sessionStorage.getItem('dds-music')==='true'){
-    sound(true);
-    const unlock=()=>{if(playing&&audio.state==='suspended')audio.resume()};
-    document.addEventListener('pointerdown',unlock,{once:true});document.addEventListener('keydown',unlock,{once:true});
-  }}catch{}
-  document.addEventListener('visibilitychange',()=>{if(playing){if(document.hidden)audio.suspend();else audio.resume()}});
-  addEventListener('pageshow',e=>{if(e.persisted){try{html.classList.toggle('blueprint',localStorage.getItem('dds-theme')==='blueprint');setTheme();if(audio||sessionStorage.getItem('dds-music')==='true')sound(sessionStorage.getItem('dds-music')==='true')}catch{}}});
+  });
 
   if(one('#timeline')){
     const events=all('.recognition li'),years=all('[data-year]');

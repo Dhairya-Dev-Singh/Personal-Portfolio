@@ -19,10 +19,13 @@
   <script defer src="scripts/main.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/atelier.css">
+  <link rel="stylesheet" href="styles/veil.css">
+  <script defer src="scripts/veil.js"></script>
   <script>try{if(localStorage.getItem('dds-theme')==='blueprint')document.documentElement.classList.add('blueprint')}catch{}</script>
   <script defer src="scripts/atelier.js"></script>
 </head>
 <body id="top" class="inner-page">
+  <div class="veil" aria-hidden="true"><i></i><i></i><b>✦</b></div>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 10 5.5v10L12 23 2 17.5v-10zM2 7.5 12 13l10-5.5M12 13v10"/></symbol>
@@ -42,13 +45,16 @@
     <div class="actions">
       <button class="tool search-key" aria-label="Search portfolio (Ctrl or Command K)" title="Search portfolio (Ctrl / ⌘ K)"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><kbd>⌘ K</kbd></button>
       <button class="tool theme-key" title="Blueprint mode" aria-label="Blueprint mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 4h20v16H2zM8 4v16M16 4v16M2 12h20"/></svg></button>
-      <button class="tool music-key" title="Play music" aria-label="Play music" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button>
+      <button class="tool music-key" title="Open soundtrack" aria-label="Open soundtrack" aria-controls="soundtrack" aria-expanded="false"><i></i><i></i><i></i><i></i><i></i></button>
       <span class="progress"><i></i><span id="percent">00%</span></span>
       <a class="resume" href="assets/Dhairya-Dev-Singh-Resume.pdf" download><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Résumé</a>
       <button id="menu" aria-expanded="false" aria-label="Toggle navigation" aria-controls="navigation"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
     </div>
     <div class="track"></div>
   </header>
+  <aside id="soundtrack" aria-label="Soundtrack" hidden>
+    <div><a href="https://www.youtube.com/watch?v=WUiI5aQcTow" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a><button aria-label="Close soundtrack">×</button></div>
+  </aside>
   <main>
     <div class="page-intro"><a class="back-link" href="index.html">← Home</a><div class="journey-eyebrow">Engineering / Hardware</div><h1>Intelligence <em>in motion.</em></h1><p>Autonomous systems, perception and flight engineering.</p></div>
     <section id="hardware" aria-labelledby="hardware-title">

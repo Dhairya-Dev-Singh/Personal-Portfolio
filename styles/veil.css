@@ -1,0 +1,80 @@
+/* The inner half is fully opaque before navigation. The outer edge breaks into wisps. */
+.veil{position:fixed;z-index:80;inset:0;overflow:hidden;pointer-events:none;display:grid;place-items:center;isolation:isolate;visibility:hidden}
+.veil i{position:absolute;inset:-12% auto -12% 0;width:96%;background:radial-gradient(ellipse at 50% 54%,#7b949b55,transparent 57%),linear-gradient(90deg,#061118f7,#1529319c 75%,#9caeab55),url('../assets/clouds.svg') center/100% 100%,#263d46;
+ mask-image:linear-gradient(90deg,black 56%,transparent 90%),radial-gradient(ellipse 25% 36% at 67% 27%,#000 23%,transparent 99%),radial-gradient(ellipse 24% 21% at 76% 63%,black 14%,transparent 99%),radial-gradient(ellipse 22% 29% at 68% 87%,black,transparent);
+ transform-origin:center;transform:translateX(-105%);transition:transform .87s cubic-bezier(.46,.03,.28,1)}
+.veil i:nth-child(2){left:auto;right:0;transform:translateX(105%) rotate(180deg);transition-duration:.96s}
+.veil i:after{position:absolute;content:'';inset:0;background:url('../assets/clouds.svg') 40% 68%/135% 134%;mix-blend-mode:screen;opacity:.45;animation:billow 5s ease-in-out infinite alternate}
+.veil b{font:400 34px Georgia;color:#ffe1a2;text-shadow:0 0 23px #ffc366;opacity:0;transform:rotate(-70deg);transition:.32s}
+@keyframes billow{to{background-position:90% 15%;opacity:.23}}
+.veil.arriving,.veil.leaving{visibility:visible}
+.veil.leaving{pointer-events:auto}
+.veil.leaving i{transition-duration:.62s;transform:translateX(0)}
+.veil.leaving i:nth-child(2){transform:rotate(180deg)}
+.veil.leaving b{opacity:1;transform:rotate(0);transition-delay:.24s}
+.veil.arriving i{animation:part-west 1.05s cubic-bezier(.5,0,.19,1) both}
+.veil.arriving i:nth-child(2){animation-name:part-east}
+.veil.arriving b{animation:fade-mark .52s ease-out both}
+@keyframes part-west{from{transform:translateX(0)}to{transform:translateX(-105%)}}
+@keyframes part-east{from{transform:translateX(0) rotate(180deg)}to{transform:translateX(105%) rotate(180deg)}}
+@keyframes fade-mark{from{opacity:1;transform:rotate(0)}to{opacity:0;transform:rotate(70deg)}}
+#soundtrack{position:fixed;z-index:21;right:3vw;top:calc(var(--bar) + 10px);width:min(390px,94vw);background:var(--panel);color:var(--gold);border:1px solid var(--rim);box-shadow:0 20px 65px #000a}
+#soundtrack div{display:flex;justify-content:space-between;align-items:center;padding:4px 12px;font-size:13px}
+#soundtrack button{width:38px;height:38px;font-size:26px}
+#soundtrack iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:none}
+.available{gap:10px;color:#eadcbf;font:500 clamp(12px,1.05vw,16px)/1.5 Inter,sans-serif;pointer-events:auto;text-shadow:0 1px 6px #000}
+.available:before{content:'';width:7px;height:7px;border-radius:100%;background:#a8e7bc;box-shadow:0 0 10px #72d89caa,0 0 0 4px #8adbaa1c;flex:none}
+.available:hover{color:var(--gold)}
+.approach{--progress:0;--intro:1;--reveal:0}
+#profile{--zoom:1}
+.approach.scrolling{height:172svh}
+.scrolling #profile{position:sticky;top:0;min-height:100svh}
+#profile .night{pointer-events:none;transform:scale(var(--zoom));transform-origin:73% 47%;z-index:auto;mask-image:none}
+#profile .mist{z-index:1}
+#profile .embers{z-index:1}
+#profile:after{z-index:1}
+#profile .portrait-copy,#profile .foot-hero,.discovery,#scroll-clue{z-index:3}
+#profile .portrait-copy{opacity:var(--intro);translate:0 calc(-54px * var(--progress));animation:none}
+#profile .portrait-copy[inert],.discovery[inert]{pointer-events:none;visibility:hidden}
+.discovery{position:absolute;left:var(--edge);width:min(36vw,490px);opacity:var(--reveal);translate:0 calc((1 - var(--reveal)) * 38px)}
+.discovery h2{font:500 clamp(38px,4.3vw,76px)/1.05 var(--heading);color:#fae6bf;margin:15px 0}
+.discovery p{font:clamp(20px,1.85vw,30px)/1.25 var(--book);max-width:18em;margin-bottom:28px}
+.discovery .gilt{font-size:14px}
+#scroll-clue{display:flex;position:absolute;bottom:32px;left:50%;transform:translateX(-50%);color:var(--gold);font:11px var(--mono);align-items:center;gap:16px;opacity:var(--intro);padding:12px}
+#scroll-clue i{width:10px;height:10px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);animation:nod 1.7s ease-in-out infinite}
+@keyframes nod{50%{translate:0 5px}}
+.relic{position:absolute;pointer-events:auto;width:46px;height:46px;transform:translate(-50%,-50%);color:#ffe8b5;opacity:0;isolation:isolate;transition:opacity .3s}
+.relic.placed{opacity:calc(.76 + var(--progress)*.24)}
+.relic:before,.relic:after{position:absolute;content:'';width:19px;height:19px;rotate:45deg;border:1px solid #ffe5a6;background:#12171180;box-shadow:0 0 15px #ffb34499;transition:scale .28s}
+.relic:after{content:'✦';background:none;rotate:0;line-height:19px;text-align:center;font-size:15px;border:0;box-shadow:none;animation:glimmer 3s ease-in-out infinite;text-shadow:0 0 6px #ffb344}
+.relic:nth-child(2n):after{animation-delay:-1.6s}
+@keyframes glimmer{50%{scale:1.26;opacity:.77}}
+.relic span{position:absolute;top:100%;padding:7px 10px;border:1px solid var(--rim);white-space:nowrap;background:#081011ea;color:#f6daad;font:500 12px/1.25 Inter,sans-serif;opacity:var(--reveal);pointer-events:none;transition:opacity .2s}
+.relic:hover,.relic:focus-visible{opacity:1;z-index:3}
+.relic:is(:hover,:focus-visible):before{scale:1.36}
+.relic:is(:hover,:focus-visible) span{opacity:1}
+.relic:nth-child(4) span{right:0}
+.relic:nth-child(5) span{top:auto;bottom:100%}
+.still :is(.relic:after,#scroll-clue i){animation-play-state:paused}
+.blueprint .available,.blueprint .discovery h2{color:#ddfbff}
+@media(max-width:900px){#scroll-clue{left:60%}}
+@media(max-width:767px){
+ #profile .night{mask-image:linear-gradient(black 63%,transparent);transform-origin:68% 42%}
+ #profile .night .relic{width:40px;height:40px}
+ .relic span{font-size:10px;padding:5px 6px}
+ .relic:nth-child(2) span{left:0}
+ .relic:nth-child(5){display:none}
+ #scroll-clue{left:50%;bottom:54px;padding:6px;white-space:nowrap}
+ .available{font-size:11px;gap:8px}
+ .discovery{width:88vw;bottom:118px}
+ .discovery p{font-size:20px;margin-bottom:16px}
+ .discovery h2{font-size:34px}
+ .discovery .folio{font-size:9px}
+ .hero-links{margin-top:18px}
+ .relic:nth-child(3) span{right:0}
+}
+@media(prefers-reduced-motion:reduce){.veil,#scroll-clue{display:none}.relic:after{animation:none}}
+#scroll-clue[hidden],.relic[hidden]{display:none}
+#profile .night{overflow:visible}
+#profile .night .relic{z-index:2}
+@media(max-width:767px){#profile .night{mask-image:linear-gradient(black 74%,transparent 100%)}}
