@@ -66,7 +66,8 @@ The contact form uses the public Web3Forms access key in `contact.html`. Do not 
 
 Check mobile, desktop, keyboard navigation, reduced motion, the project controls, contact form and résumé. Confirm real form delivery separately.
 
-## Project links
+## Project links and interactive CAD
 
 The [VTOL project](https://coral-beaver-986507.hostingersite.com/), [Morbido Infratech](http://morbidoinfratech.com/) and [Patels repository](https://github.com/Dhairya-Dev-Singh/Patels) are linked directly from their project cards.
 
+The Research page renders a simplified ACCBI-2 wireframe using scripts/arm.js and assets/arm.bin. Drag or use arrow keys to rotate, select Hand detail for a closer view, and use + or − to zoom. The binary contains quantized XYZ polylines for 13,072 edges. Circles and ellipses are sampled, and spline curves are approximated. This visualization is unsuitable for measurement or fabrication. The original STEP file is excluded. Serve over HTTP so the browser can fetch the model.

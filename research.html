@@ -17,6 +17,7 @@
   <script defer src="scripts/hardware.js"></script>
   <script defer src="scripts/interfaces.js"></script>
   <script defer src="scripts/main.js"></script>
+  <script defer src="scripts/arm.js"></script>
 </head>
 <body id="top" class="inner-page">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -46,6 +47,26 @@
   </header>
   <main>
     <div class="page-intro"><a class="back-link" href="index.html">← Home</a><div class="journey-eyebrow">Engineering / Research</div><h1>The next <em>frontier.</em></h1><p>Mechanical design, aerodynamics and ongoing experiments.</p></div>
+    <section class="section arm" id="bionic-arm" aria-labelledby="arm-title">
+      <div class="arm-text">
+        <div class="label">Assistive robotics · In progress</div>
+        <h2 id="arm-title">Human Bionic Arm<span>.</span></h2>
+        <p>Explore the finger joints, palm and forearm in this simplified wireframe of the ACCBI-2 assembly.</p>
+        <div class="arm-tools" role="group" aria-label="Model views">
+          <button data-view-arm="full" aria-pressed="true">Full arm</button>
+          <button data-view-arm="hand" aria-pressed="false">Hand detail</button>
+          <button data-view-arm="side" aria-pressed="false">Side view</button>
+        </div>
+      </div>
+      <div class="arm-stage">
+        <canvas tabindex="0" aria-label="Bionic arm. Drag or use arrow keys to rotate. Use plus and minus to zoom."></canvas>
+        <div class="arm-bar"><span role="status">Loading wireframe…</span>
+          <button aria-label="Zoom out" data-scale="0.83">−</button>
+          <button aria-label="Zoom in" data-scale="1.2">+</button>
+          <button id="reset-arm">Reset</button>
+        </div>
+      </div>
+    </section>
     <section id="cad">
       <article>
         <svg class="draft" viewBox="0 0 260 240" aria-hidden="true">
@@ -62,7 +83,7 @@
             <div class="distinction">04 &nbsp; / &nbsp; In progress</div>
             <h3>R&amp;D Lab</h3>
             <ul class="lab-list">
-              <li><h4>Human Bionic Arm</h4><p>Mechanical design and system architecture for an assistive arm.</p></li>
+              <li><h4><a href="#bionic-arm">Human Bionic Arm ↑</a></h4><p>Mechanical design and system architecture for an assistive arm.</p></li>
               <li><h4>Computer-Vision-Controlled Hexapod Arm</h4><p>Vision-guided actuation across multiple degrees of freedom.</p></li>
               <li><h4>Tech startup</h4><p>An early-stage startup initiative.</p></li>
             </ul>
