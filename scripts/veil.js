@@ -11,6 +11,7 @@
     hideTimer=setTimeout(()=>veil.classList.remove('arriving'),1100);
   }
   // Render a closed curtain while the first artwork decodes, with an upper limit on delay.
+  veil.classList.remove('waiting');
   if(!still()){
     veil.classList.add('arriving');
     const panels=veil.getAnimations({subtree:true});
@@ -70,6 +71,7 @@
     approach.style.setProperty('--intro',clamp(1-ease*2.1));
     approach.style.setProperty('--reveal',clamp((ease-.43)*2.15));
     scene.style.setProperty('--zoom',1+ease*(small.matches ? .045 : .105));
+    scene.classList.toggle('exploring',ease>.58);
     intro.inert=ease>.46;reveal.inert=ease<=.46;
     clue.hidden=!max||ease>.45;
   }

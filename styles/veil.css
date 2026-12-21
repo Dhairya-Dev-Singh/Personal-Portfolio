@@ -7,6 +7,13 @@
 .veil i:after{position:absolute;content:'';inset:0;background:url('../assets/clouds.svg') 40% 68%/135% 134%;mix-blend-mode:screen;opacity:.45;animation:billow 5s ease-in-out infinite alternate}
 .veil b{font:400 34px Georgia;color:#ffe1a2;text-shadow:0 0 23px #ffc366;opacity:0;transform:rotate(-70deg);transition:.32s}
 @keyframes billow{to{background-position:90% 15%;opacity:.23}}
+/* Cover the first paint even while deferred scripts are loading. */
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference){
+ .veil.waiting{visibility:visible;animation:release-veil 0s 2s forwards}
+ .veil.waiting i{transform:translateX(0);transition:none}
+ .veil.waiting i:nth-child(2){transform:rotate(180deg)}
+}
+@keyframes release-veil{to{visibility:hidden}}
 .veil.arriving,.veil.leaving{visibility:visible}
 .veil.leaving{pointer-events:auto}
 .veil.leaving i{transition-duration:.62s;transform:translateX(0)}
@@ -53,6 +60,7 @@
 .relic:hover,.relic:focus-visible{opacity:1;z-index:3}
 .relic:is(:hover,:focus-visible):before{scale:1.36}
 .relic:is(:hover,:focus-visible) span{opacity:1}
+.exploring .relic span,.relic:is(:hover,:focus-visible) span{pointer-events:auto}
 .relic:nth-child(4) span{right:0}
 .relic:nth-child(5) span{top:auto;bottom:100%}
 .still :is(.relic:after,#scroll-clue i){animation-play-state:paused}

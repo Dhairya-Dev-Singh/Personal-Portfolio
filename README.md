@@ -20,7 +20,7 @@ A six-page engineering portfolio combining a moonlit observatory and selectable 
 
 ## Design and motion
 
-The original observatory illustration is in `assets/observatory.webp`. The 3D workbench uses procedural Three.js models, pointer picking and keyboard-accessible links. The owl opens Contact. Two banks of mist cover the screen before internal navigation and part as the destination appears. A scroll-driven zoom reveals project shortcuts in the observatory. Reduced motion disables the fog transition and scroll sequence. Page transitions depend on browser support.
+The original observatory illustration is in `assets/observatory.webp`. The 3D workbench uses procedural Three.js models, pointer picking and keyboard-accessible links. The owl opens Contact. Select a gold star or its revealed label to follow a link. Two banks of mist cover the screen before internal navigation and part as the destination appears. A scroll-driven zoom reveals project shortcuts in the observatory. Reduced motion disables the fog transition and scroll sequence. Page transitions depend on browser support.
 
 - Search with Ctrl/Command + K or the magnifying glass. Type a project, skill or achievement, then use the arrow keys and Enter.
 - The grid button switches between candlelight and blueprint palettes. The equalizer opens the requested track in a visible, opt-in YouTube player. Closing it or navigating away ends playback. A direct YouTube link is included if playback is restricted.
