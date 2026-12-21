@@ -1,12 +1,12 @@
 # Dhairya Dev Singh · Personal Portfolio
 
-A six-page engineering portfolio combining a cinematic, scroll-driven 3D landscape with an interactive project directory. Built with static HTML, CSS and JavaScript; no build step required.
+A six-page engineering portfolio combining a moonlit observatory and selectable 3D workshop with an interactive project directory. Built with static HTML, CSS and JavaScript; no build step required.
 
 ## Pages
 
 | Page | Content |
 | --- | --- |
-| [Home](index.html) | Four chapters through a procedural landscape: mechanical research, robotics, flight and AI. Scroll, use chapter buttons or skip directly to the directory. |
+| [Home](index.html) | Select a model to open its project, or use the text links below the workbench. |
 | [Hardware](hardware.html) | UAMC Autonomous Car, Project VAYU and Zenith. Interactive visualizations, scroll-powered copper routing and an inspectable system diagram. |
 | [Software](software.html) | LLM tools, Patels B2B Android application, client websites and certificate automation. |
 | [Research](research.html) | CAD and CFD experience, human bionic arm, vision-guided hexapod arm and startup initiative. |
@@ -20,7 +20,13 @@ A six-page engineering portfolio combining a cinematic, scroll-driven 3D landsca
 
 ## Design and motion
 
-The original homepage landscape, mechanical arm, rover, VTOL aircraft and AI workstation are all generated from Three.js primitives. They illustrate the engineering domains; they are not precise CAD reproductions or measured CFD results. The camera follows scroll depth, with subtle pointer parallax, a pause control, native sticky positioning and a CSS fallback. Motion-sensitive preferences disable continuous animation.
+The original observatory illustration is in `assets/observatory.webp`. The 3D workbench uses procedural Three.js models, pointer picking and keyboard-accessible links. The owl opens Contact. A short emblem reveal, mist, sparks and cross-document View Transitions respect reduced motion. Page transitions depend on browser support.
+
+- Search with Ctrl/Command + K or the magnifying glass. Type a project, skill or achievement, then use the arrow keys and Enter.
+- The grid button switches between candlelight and blueprint palettes. The equalizer starts an original Web Audio composition. Sound is opt-in and may need another gesture after navigation.
+- On Hardware, switch the VAYU airflow display between hover, transition and forward flight. The visualization is qualitative and links to the [original simulator](https://coral-beaver-986507.hostingersite.com/Simulator/Simulator.html).
+- On Research, scroll or drag the slider to separate the illustrated bearing components. The ACCBI-2 wireframe remains a separate model.
+- On About, explore milestones by event year. Records without a confirmed date have a separate group.
 
 Lenis uses the GSAP ticker as its single clock, and ScrollTrigger manages the hardware and software signals. The layout recalculates after viewport and font changes. Mobile cards stack with the hardware trace on the left. Navbar links work independently of animation and JavaScript.
 
@@ -52,10 +58,12 @@ The optional GLB files should be uncompressed, self-contained glTF 2.0 binary ex
 
 ## Source structure
 
+- `scripts/atelier.js` and `styles/atelier.css` — visual themes, transitions, search, soundtrack, timeline and CAD controls
+
 - `styles/style.css` — base typography, navigation and responsive styles
-- `styles/journey.css` — cinematic theme, sticky homepage, directory and page layout
+- `styles/journey.css` — directory, responsive sections and arm viewer
 - `styles/hardware.css`, `styles/sections.css` — project and section styles
-- `scripts/journey.js` — procedural 3D landscape, scroll chapters and motion controls
+- `scripts/journey.js` — 3D workbench, picking and motion controls
 - `scripts/main.js` — shared navigation, CAD diagram, scroll progress, Lenis and ScrollTrigger
 - `scripts/hardware.js`, `scripts/project-scenes.js` — hardware trace and interactive visualizations
 - `scripts/interfaces.js` — software mockups, data bus and inquiry form

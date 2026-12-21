@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0f0e">
-  <title>Engineering the future | Dhairya Dev Singh</title>
+  <meta name="theme-color" content="#090f11">
+  <title>Robotics & Computer Vision | Dhairya Dev Singh</title>
   <meta name="description" content="Dhairya Dev Singh, a CSE and AI student at Newton School of Technology in Bengaluru, builds robots, autonomous systems and web applications.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,11 +13,17 @@
   <link rel="stylesheet" href="styles/hardware.css">
   <link rel="stylesheet" href="styles/sections.css">
   <link rel="stylesheet" href="styles/journey.css">
-  <script defer src="scripts/journey.js"></script>
+
   <script defer src="scripts/project-scenes.js"></script>
   <script defer src="scripts/hardware.js"></script>
   <script defer src="scripts/interfaces.js"></script>
   <script defer src="scripts/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/atelier.css">
+  <script>try{if(localStorage.getItem('dds-theme')==='blueprint')document.documentElement.classList.add('blueprint')}catch{}</script>
+  <script defer src="scripts/atelier.js"></script>
+  <link rel="preload" as="image" href="assets/observatory.webp">
+  <script defer src="scripts/journey.js"></script>
 </head>
 <body id="top" class="home-page">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -27,9 +33,7 @@
   </svg>
   <header>
     <a class="brand" href="index.html" aria-label="Dhairya.dev home">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 4h16l11 11v7L22 32H5V20h6v6h8l7-7v-2l-7-7h-8v5H5z" fill="currentColor" stroke="none"/><circle cx="17" cy="18" r="2.7" fill="currentColor"/></svg>
-      <span>DHAIRYA<span class="dot">.</span>DEV</span>
-    </a>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1 42 24 24 47 6 24Z M24 8 37 24 24 40 11 24Z M1 24h12m22 0h12M24 0v10m0 28v10"/><path fill="currentColor" d="m24 12 2.4 9.6L34 24l-7.6 2.4L24 36l-2.4-9.6L14 24l7.6-2.4Z"/></svg>DDS</a>
     <nav id="navigation" aria-label="Main">
       <a href="index.html" aria-current="page">Home</a>
       <a href="hardware.html">Hardware</a>
@@ -39,29 +43,27 @@
       <a href="contact.html">Contact</a>
     </nav>
     <div class="actions">
+      <button class="tool search-key" aria-label="Search portfolio (Ctrl or Command K)" title="Search portfolio (Ctrl / ⌘ K)"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><kbd>⌘ K</kbd></button>
+      <button class="tool theme-key" title="Blueprint mode" aria-label="Blueprint mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 4h20v16H2zM8 4v16M16 4v16M2 12h20"/></svg></button>
+      <button class="tool music-key" title="Play music" aria-label="Play music" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button>
       <span class="progress"><i></i><span id="percent">00%</span></span>
-      <a class="resume" href="assets/Dhairya-Dev-Singh-Resume.pdf" download><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg><span>Download </span>Resume</a>
+      <a class="resume" href="assets/Dhairya-Dev-Singh-Resume.pdf" download><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Résumé</a>
       <button id="menu" aria-expanded="false" aria-label="Toggle navigation" aria-controls="navigation"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
     </div>
     <div class="track"></div>
   </header>
+  <div class="seal" aria-hidden="true"><span>✦</span></div>
   <main>
-    <section id="profile" aria-label="An interactive engineering journey">
-      <div class="journey-stage">
-        <div class="journey-sky" aria-hidden="true"></div>
-        <div class="journey-world" aria-hidden="true">
-          <canvas id="journey-canvas"></canvas>
-          <div class="world-fallback"><div class="planet"></div><div class="orbit"></div></div>
-        </div>
-        <div class="journey-vignette" aria-hidden="true"></div>
-        <div class="journey-copy">
-          <article class="journey-chapter active" data-chapter="0">
-            <div class="journey-eyebrow">Dhairya Dev Singh · Portfolio</div>
-            <h1>Engineering<br><em>the future.</em></h1>
-            <p class="journey-lede">Robotics, computer vision and autonomous systems.</p>
-            <p>B.Tech CSE &amp; AI · Newton School of Technology, Bengaluru</p>
-            <div class="journey-cta"><button type="button" class="journey-primary" data-stop="1">Explore my work <span>↓</span></button><a href="assets/Dhairya-Dev-Singh-Resume.pdf" download>Résumé ↗</a></div>
-        <div class="social reveal">
+    <section id="profile" aria-label="Introduction">
+      <div class="night" aria-hidden="true"></div><div class="mist" aria-hidden="true"></div><div class="embers" aria-hidden="true"></div>
+      <div class="portrait-copy">
+        <div class="folio">Engineering portfolio</div>
+        <h1>Dhairya<br>Dev Singh</h1>
+        <p>Robotics, computer vision <br>and autonomous systems.</p>
+        <div class="hero-links"><a href="#lab" class="gilt">Enter the lab <span>↓</span></a><a href="about.html">About me ↗</a></div>
+      </div>
+      <a class="owl" href="contact.html" aria-label="Send a letter to Dhairya"><span>Send a letter ↗</span></a>
+      <div class="foot-hero"><div class="social reveal">
           <a href="https://github.com/Dhairya-Dev-Singh" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.4 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.6 3.3-1.2 3.3-1.2.7 1.6.3 2.8.2 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.5 5.8.5.4.9 1.1.9 2.1v3.4c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>
             GitHub<svg><use href="#arrow"/></svg></a>
@@ -70,41 +72,17 @@
             LinkedIn<svg><use href="#arrow"/></svg></a>
           <a href="mailto:dhairyadevsingh1@gmail.com"><svg><use href="#mail"/></svg>Email<svg><use href="#arrow"/></svg></a>
         </div>
-          </article>
-          <article class="journey-chapter" data-chapter="1" hidden>
-            <div class="journey-eyebrow">Robotics &amp; perception</div>
-            <h2>Intelligence<br><em>in motion.</em></h2>
-            <p class="journey-lede">UAMC Autonomous Car</p>
-            <p>Computer vision for lane tracking and depth inspection, with an ESP32 embedded control pipeline.</p>
-            <div class="journey-cta"><a class="journey-primary" href="hardware.html#uamc">Explore the car ↗</a><button type="button" data-stop="2">Next chapter →</button></div>
-          </article>
-          <article class="journey-chapter" data-chapter="2" hidden>
-            <div class="journey-eyebrow">Aerodynamics &amp; autonomous flight</div>
-            <h2>Built to<br><em>take flight.</em></h2>
-            <p class="journey-lede">Project VAYU &amp; Zenith</p>
-            <p>CAD, airflow simulation and intelligent aerial systems for cargo transport and rescue.</p>
-            <div class="journey-cta"><a class="journey-primary" href="hardware.html#vayu">Explore flight projects ↗</a><button type="button" data-stop="3">Next chapter →</button></div>
-          </article>
-          <article class="journey-chapter" data-chapter="3" hidden>
-            <div class="journey-eyebrow">AI &amp; software development</div>
-            <h2>Ideas into<br><em>interfaces.</em></h2>
-            <p class="journey-lede">LLM tools and digital products</p>
-            <p>Interactive AI learning experiences, applications and software that connects ideas with actual use.</p>
-            <div class="journey-cta"><a class="journey-primary" href="software.html">Explore software ↗</a><a href="#explore">All projects ↓</a></div>
-          </article>
-        </div>
-        <div class="world-caption" aria-hidden="true"><span id="world-label">Mechanical research</span><small>Illustrative 3D environment</small></div>
-        <div class="journey-navigation">
-          <div class="journey-stops" role="group" aria-label="Jump to a journey chapter">
-            <button type="button" data-stop="0" aria-current="step"><i></i><span>Start</span></button>
-            <button type="button" data-stop="1"><i></i><span>Robotics</span></button>
-            <button type="button" data-stop="2"><i></i><span>Flight</span></button>
-            <button type="button" data-stop="3"><i></i><span>AI</span></button>
-          </div>
-          <div class="journey-controls">
-            <button type="button" id="motion-toggle" aria-pressed="false">Pause motion</button>
-            <a href="#explore" class="skip-journey">Skip to projects ↓</a>
-          </div>
+<button id="motion-toggle" aria-pressed="false">Pause motion</button></div>
+    </section>
+    <section class="section laboratory" id="lab">
+      <div class="label">Interactive 3D workshop</div>
+      <h2>The engineering laboratory</h2>
+      <p>Choose an instrument to open its project.</p>
+      <div class="bench">
+        <canvas id="bench" aria-label="A workbench with selectable engineering models"></canvas>
+        <div class="stations">
+          <a href="research.html#bionic-arm">Bionic arm ↗</a><a href="hardware.html#uamc">UAMC car ↗</a>
+          <a href="hardware.html#vayu">VAYU ↗</a><a href="software.html#llm-playground">LLM lab ↗</a>
         </div>
       </div>
     </section>

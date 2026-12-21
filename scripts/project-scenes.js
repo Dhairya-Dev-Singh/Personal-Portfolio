@@ -88,19 +88,26 @@ function engineeringModel(lane){
     const push=Math.exp(-x*x*.57)*(.25+influence*.19);
     return [x,y+(y>0?push:-push)-.16*Math.sin(x+j)*influence,z+Math.sign(z)*push*.68];
   }
-  for(let j=0;j<15;j++){
-    for(let i=-36;i<36;i++)line(grid,flow(i*.2,j,0),flow((i+1)*.2,j,0));
+  function air(x,j,influence,phase){
+    const stream=flow(x,j,influence),bank=j%4;
+    const down=[(bank%2?1.15:-1.39)+.56*Math.cos(j*2.7),x*.38,(bank<2?-1.56:1.56)+.52*Math.sin(j*2.7)];
+    return stream.map((v,k)=>down[k]+(v-down[k])*phase);
   }
-  return {layers,update(t,influence,hasModel=false){
+  return {layers,update(t,influence,hasModel=false,phase=0){
+    if(this.phase!==phase){
+      this.phase=phase;grid.length=0;
+      for(let j=0;j<15;j++)for(let i=-36;i<36;i++)line(grid,air(i*.2,j,0,phase),air((i+1)*.2,j,0,phase));
+      layers[0].dynamic=true;
+    }
     moving.length=dots.length=0;
     if(!hasModel)for(const z of [-1.56,1.56])for(const x of [-1.39,1.15]){
-      const a=t*6*Math.sign(x*z),dx=.66*Math.cos(a),dz=.66*Math.sin(a);
+      const a=t*(6-5.6*phase)*Math.sign(x*z),dx=.66*Math.cos(a),dz=.66*Math.sin(a);
       line(moving,[x-dx,.45,z-dz],[x+dx,.45,z+dz]);
     }
     for(let i=0;i<90;i++){
       const x=7-((t*2.3+i*3.741)%14);
-      const point=flow(x,i%15,influence);
-      dots.push(...point);line(moving,point,flow(x+.22,i%15,influence));
+      const point=air(x,i%15,influence,phase);
+      dots.push(...point);line(moving,point,air(x+.22,i%15,influence,phase));
     }
   }};
 }
@@ -162,11 +169,25 @@ function projectScene(canvas,threeReady){
       if(!size)ctx.stroke();
     }
   }
+  let phase=0,desired=0;
+  if(!lane){
+    const buttons=[...document.querySelectorAll('[data-phase]')];
+    buttons.forEach((button,i)=>button.onclick=()=>{
+      desired=Number(button.dataset.phase);
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      document.querySelector('#flow-caption').textContent=[
+        'Hover · Lift rotors direct air downwards.',
+        'Transition · Forward motion builds as the wings begin to carry lift.',
+        'Forward flight · Air flows over the wings as vertical thrust decreases.'
+      ][i];
+      if(!active){phase=desired;draw()}
+    });
+  }
   function draw(){
-    model.update(t,Math.hypot(x,y),hasModel);
-    const pitch=(lane ? .43 : .52)+y*.26;
+    model.update(t,Math.hypot(x,y),hasModel,phase);
+    const pitch=(lane ? .43 : .39+.22*phase)+y*.26;
     const yaw=(lane ? .7 : -.63)+x*.49+.065*Math.sin(t*.65);
-    const offset=lane ? -.53 : -.2;
+    const offset=lane ? -.53 : -.1-.18*(1-phase);
     if(renderer)renderer.draw(pitch,yaw,offset);
     else fallback(pitch,yaw,offset);
   }
@@ -175,6 +196,7 @@ function projectScene(canvas,threeReady){
     const dt=Math.min(.05,(now-last)/1000);
     last=now;t+=dt;
     const blend=1-Math.exp(-6*dt);
+    phase+=(desired-phase)*blend;if(Math.abs(phase-desired)<.002)phase=desired;
     x+=(targetX-x)*blend;y+=(targetY-y)*blend;
     draw();frame=requestAnimationFrame(animate);
   }

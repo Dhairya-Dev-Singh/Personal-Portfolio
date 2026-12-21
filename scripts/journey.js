@@ -2,53 +2,33 @@
 (() => {
   const oldPages={cad:'research.html#cad',hardware:'hardware.html',uamc:'hardware.html#uamc',vayu:'hardware.html#vayu',zenith:'hardware.html#zenith',research:'research.html#research',software:'software.html', 'llm-playground':'software.html#llm-playground',awards:'about.html#awards',skills:'about.html#skills',contact:'contact.html'};
   if(oldPages[location.hash.slice(1)]){location.replace(oldPages[location.hash.slice(1)]);return}
-  const root=document.querySelector('#profile');
-  if(!root)return;
-  const world=root.querySelector('.journey-world'), canvas=root.querySelector('canvas');
-  const chapters=[...root.querySelectorAll('[data-chapter]')], stops=[...root.querySelectorAll('.journey-stops button')];
-  const labels=['Mechanical research','Autonomous perception','Aerial engineering','AI systems'];
-  const preference=matchMedia('(prefers-reduced-motion: reduce)');
-  let paused=preference.matches, target=0, active=0, visible=true, requestRender=()=>{};
-  const toggle=document.querySelector('#motion-toggle');
-  function update(){
-    const range=Math.max(1,root.offsetHeight-innerHeight);
-    target=Math.max(0,Math.min(1,-root.getBoundingClientRect().top/range))*3;
-    const index=Math.round(target);
-    if(active!==index){
-      active=index;
-      chapters.forEach((el,i)=>{el.hidden=i!==index;el.classList.toggle('active',i===index)});
-      stops.forEach((el,i)=>i===index?el.setAttribute('aria-current','step'):el.removeAttribute('aria-current'));
-      document.querySelector('#world-label').textContent=labels[index];
-    }
-    root.style.setProperty('--sky-offset',paused?'0px':target*14+'px');
-    requestRender();
+  const stage=document.querySelector('.bench'),canvas=document.querySelector('#bench');
+  const links=[...document.querySelectorAll('.stations a')],motion=document.querySelector('#motion-toggle');
+  const reducedMotion=matchMedia('(prefers-reduced-motion:reduce)');
+  let paused=reducedMotion.matches,requestRender=()=>{};
+  function sync(){
+    document.body.classList.toggle('still',paused);
+    motion.textContent=paused?'Play motion':'Pause motion';
+    motion.setAttribute('aria-pressed',String(paused));requestRender();
   }
-  function syncMotion(){
-    toggle.textContent=paused?'Play motion':'Pause motion';
-    toggle.setAttribute('aria-pressed',String(paused));
-    root.classList.toggle('motion-paused',paused);requestRender();
+  motion.onclick=()=>{paused=!paused;sync()};
+  reducedMotion.addEventListener('change',()=>{paused=reducedMotion.matches;sync()});sync();
+  for(let i=0;i<35;i++){
+    const fleck=document.createElement('b'),size=1+Math.random()*2;
+    fleck.style.cssText='left:'+100*Math.random()+'%;top:'+(25+Math.random()*80)+'%;width:'+size+'px;height:'+size+'px;animation-delay:-'+Math.random()*12+'s;animation-duration:'+(7+Math.random()*7)+'s';
+    document.querySelector('.embers').append(fleck);
   }
-  toggle.onclick=()=>{paused=!paused;syncMotion()};
-  preference.addEventListener('change',()=>{paused=preference.matches;syncMotion()});
-  root.querySelectorAll('[data-stop]').forEach(button=>button.addEventListener('click',()=>{
-    const top=root.getBoundingClientRect().top+scrollY;
-    const y=top+(root.offsetHeight-innerHeight)*Number(button.dataset.stop)/3;
-    if(window.portfolioScrollTo)window.portfolioScrollTo(y,paused);
-    else window.scrollTo({top:y,behavior:paused?'instant':'smooth'});
-  }));
-  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);syncMotion();update();
-  import('https://esm.sh/three@0.180.0').then(T=>{
-    let renderer;
-    try{renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'})}catch{return}
-    renderer.setClearColor(0x000000,0);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-    renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
-    const scene=new T.Scene();scene.fog=new T.FogExp2(0x253b50,.015);
-    const camera=new T.OrthographicCamera(-10,10,10,-10,.1,180);
-    scene.add(new T.HemisphereLight(0xc1e6ff,0x253047,2.2));
-    const sun=new T.DirectionalLight(0xffe0b6,3.0);sun.position.set(-7,14,9);scene.add(sun);
-    const rim=new T.DirectionalLight(0x68caff,2.1);rim.position.set(10,7,-8);scene.add(rim);
+  async function workshop(){
+    const T=await import('https://esm.sh/three@0.180.0');
+    const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));
+    const scene=new T.Scene(),camera=new T.OrthographicCamera(-15,15,5,-5,.1,100);
+    const groups=[],stations=[0,1,2,3];
+    scene.add(new T.HemisphereLight(0xffe3bd,0x314854,2.2));
+    const sun=new T.DirectionalLight(0xffca82,3.3);sun.position.set(-8,9,6);scene.add(sun);
+    const rim=new T.DirectionalLight(0x8ddcea,3);rim.position.set(5,4,-5);scene.add(rim);
     const material=(color,metalness=0,roughness=.7,emissive=0)=>new T.MeshStandardMaterial({color,metalness,roughness,emissive,emissiveIntensity:.65,flatShading:true});
-    const slate=material(0x344f63,.15), dark=material(0x1b2d3b,.25), silver=material(0xb4ccd5,.6,.3), gold=material(0xd3a166,.65,.32), cyan=material(0x80daeb,.25,.32,0x298fa4), black=material(0x101b27,.3), snow=material(0x8aabbc), rock=material(0x3d5869), pine=material(0x233f48), water=material(0x263f57,.35,.7);
+    const slate=material(0x493626,.15), dark=material(0x172023,.25), silver=material(0xb4ccd5,.6,.3), gold=material(0xf0b25a,.65,.32), cyan=material(0x80daeb,.25,.32,0x298fa4), black=material(0x101b27,.3), snow=material(0x8aabbc), rock=material(0x3d5869), pine=material(0x233f48), water=material(0x263f57,.35,.7);
     let seed=81;
     const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
     function mesh(geo,mat,parent,x=0,y=0,z=0){
@@ -62,38 +42,9 @@
       const ob=cylinder(p,m,0,0,0,width,delta.length(),width,8);
       ob.position.copy(v.add(w).multiplyScalar(.5));ob.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),delta.normalize());return ob;
     }
-    const routeX=z=>Math.sin(z*.07)*2.4;
-    const stations=[0,-24,-48,-72];
-    // Layered terrain and a continuous road, with custom faceted mountain geometry.
-    box(scene,water,0,-1.8,-36,150,1.4,155);
-    const grd=new T.Group();scene.add(grd);
-    for(let i=0;i<24;i++){
-      const z=10-i*4, x=routeX(z);
-      box(grd,slate,x,-.5,z,15,1,4.08);
-      box(grd,dark,x,.015,z,2.1,.08,4.09);
-      box(grd,gold,x,.067,z,.045,.025,1.4);
-      for(const side of [-1,1]){
-        box(grd,cyan,x+side*1.1,.07,z,.055,.04,3.96);
-        const xx=x+side*(5.4+rnd()*1.5);
-        if(i%2===0){
-          const height=.75+rnd()*1.75;
-          cylinder(grd,dark,xx,height*.25,z,.09,height*.5);
-          cylinder(grd,pine,xx,height*.72,z,0,height*.82,height*.38,5);
-        }
-        if(i%3===0){
-          const p=ball(grd,rock,xx,.23,z+1.3,.6+rnd()*.5);p.scale.set(1.3,.7,1.1);
-        }
-      }
-    }
-    for(let i=0;i<22;i++){
-      const side=i%3===0?-1:1, z=18-Math.floor(i/2)*10+rnd()*9;
-      const x=side*(12+rnd()*22), h=5+rnd()*13, r=7+rnd()*7;
-      const geo=new T.ConeGeometry(r,h,5,1);const peak=mesh(geo,rock,scene,x,h/2-1,z);peak.rotation.y=rnd()*6.28;
-      const cap=mesh(new T.ConeGeometry(r*.37,h*.37,5),snow,scene,x,h*.815-1,z);cap.rotation.y=peak.rotation.y;
-    }
     const rotors=[], glowing=[];
     function station(z){
-      const g=new T.Group();g.position.set(routeX(z)+3.1,.05,z);scene.add(g);
+      const g=new T.Group();g.userData.id=z;groups.push(g);scene.add(g);
       cylinder(g,dark,0,.08,0,2.9,.18,3.08,8);
       cylinder(g,slate,0,.21,0,2.65,.18,2.8,8);
       const ring=mesh(new T.TorusGeometry(2.45,.027,6,48),cyan,g,0,.32,0);ring.rotation.x=Math.PI/2;
@@ -133,34 +84,67 @@
     }
     const nodes=[[-1.65,2.65,.1],[0,3.3,-.6],[1.65,2.65,.1],[0,2.75,1.1]];
     nodes.forEach((a,i)=>{ball(p,i===1?gold:cyan,...a,.16);beam(p,cyan,a,nodes[(i+1)%nodes.length],.025)});
-    let px=0,py=0,camDepth=target,frame=0,last=0;
+
+    const desk=box(scene,material(0x261c16),0,-.36,0,31,.62,8);
+    const trim=box(scene,gold,0,-.15,4,31,.07,.05);
+    const lamp=new T.PointLight(0xffbe67,22,8);scene.add(lamp);
+    const ray=new T.Raycaster(),mouse=new T.Vector2();
+    let frame=0,active=false,focus=-1,last=0,compact=false;
     function resize(){
-      const {width,height}=world.getBoundingClientRect();if(!width||!height)return;
-      renderer.setSize(width,height,false);
-      const aspect=width/height, v=aspect<1?13:13.8;
-      camera.left=-v*aspect/2;camera.right=v*aspect/2;camera.top=v/2;camera.bottom=-v/2;camera.updateProjectionMatrix();
+      const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+      renderer.setSize(w,h,false);compact=w/h<2;
+      const width=compact?15:30,height=width*h/w;
+      camera.left=-width/2;camera.right=width/2;camera.top=height/2;camera.bottom=-height/2;
+      camera.position.set(0,compact?26:16,compact?22:28);camera.lookAt(0,1.2,0);camera.updateProjectionMatrix();
+      groups.forEach((g,i)=>g.position.set(compact?(i%2-.5)*7.4:(i-1.5)*7.5,0,compact?(i<2?-4.4:4.4):0));
+      desk.scale.z=compact?2.3:1;trim.position.z=compact?9.2:4;
       requestRender();
     }
-    function draw(time){
-      frame=0;if(!visible||document.hidden)return;
-      const dt=Math.min(.06,(time-(last||time))/1000);last=time;
-      const wanted=paused?active:target;
-      camDepth=paused?wanted:camDepth+(wanted-camDepth)*(1-Math.exp(-dt*5.5));
-      const z=-24*camDepth,x=routeX(z)+3.1;
-      const parallax=paused?0:1;
-      camera.position.set(x+9+px*parallax,7.4+py*.6*parallax,z+10);
-      camera.lookAt(x,1.12,z-.7);
-      if(!paused){rotors.forEach((r,i)=>r.rotation.y+=dt*(i%2?7:-7));drone.position.y=1.55+Math.sin(time*.0015)*.15;scan.scale.setScalar(1+.08*Math.sin(time*.002))}
-      renderer.render(scene,camera);
-      if(!paused)frame=requestAnimationFrame(draw);
+    function highlight(i){
+      focus=i;canvas.style.cursor=i<0?'default':'pointer';
+      links.forEach((link,k)=>link.classList.toggle('lit',i===k));requestRender();
     }
-    requestRender=()=>{if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(draw)};
-    world.classList.add('rendered');resize();
-    new ResizeObserver(resize).observe(world);
-    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){last=0;requestRender()}else{cancelAnimationFrame(frame);frame=0}}).observe(root);
-    document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden){cancelAnimationFrame(frame);frame=0}else requestRender()});
-    root.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||paused)return;px=(e.clientX/innerWidth-.5)*1.4;py=(e.clientY/innerHeight-.5)*1.4});
-    root.addEventListener('pointerleave',()=>{px=0;py=0});
-    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(frame);visible=false;world.classList.remove('rendered')});
-  }).catch(error=>console.info('Landscape fallback',error));
+    function pick(e){
+      const r=canvas.getBoundingClientRect();
+      mouse.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);
+      ray.setFromCamera(mouse,camera);
+      let obj=ray.intersectObjects(groups,true)[0]?.object;
+      while(obj&&obj.parent!==scene)obj=obj.parent;
+      return obj?.userData.id??-1;
+    }
+    canvas.onpointermove=e=>highlight(pick(e));canvas.onpointerleave=()=>highlight(-1);
+    canvas.onclick=e=>{const i=pick(e);if(i>=0)links[i].click()};
+    links.forEach((a,i)=>{a.onfocus=a.onpointerenter=()=>highlight(i);a.onblur=a.onpointerleave=()=>highlight(-1)});
+    function render(now){
+      frame=0;if(!active||document.hidden)return;
+      const dt=Math.min(.06,(now-last)/1000);last=now;
+      lamp.visible=focus>=0;
+      if(lamp.visible)lamp.position.copy(groups[focus].position).add(new T.Vector3(0,4,2));
+      groups.forEach((g,i)=>{
+        const target=focus===i?1.1:1;
+        g.scale.setScalar(paused?target:g.scale.x+(target-g.scale.x)*(1-Math.exp(-10*dt)));
+        g.rotation.y=[-.2,.65,-.47,.26][i]+(paused?0:Math.sin(now*.0006+i)*.14);
+      });
+      if(!paused){
+        rotors.forEach((r,i)=>r.rotation.y+=dt*(i%2?7:-7));
+        drone.position.y=1.55+Math.sin(now*.0016)*.23;
+        scan.scale.setScalar(1+.12*Math.sin(now*.002));
+      }
+      renderer.render(scene,camera);if(!paused)requestRender();
+    }
+    requestRender=()=>{if(!frame&&active&&!document.hidden)frame=requestAnimationFrame(render)};
+    function palette(){
+      const blue=document.documentElement.classList.contains('blueprint');
+      scene.traverse(m=>{if(m.isMesh)m.material.wireframe=blue});
+      desk.visible=trim.visible=!blue;requestRender();
+    }
+    document.addEventListener('palette',palette);palette();
+    new ResizeObserver(resize).observe(canvas);resize();
+    new IntersectionObserver(([entry])=>{active=entry.isIntersecting;requestRender()}).observe(canvas);
+    document.addEventListener('visibilitychange',requestRender);
+  }
+  new IntersectionObserver(([entry],observer)=>{
+    if(!entry.isIntersecting)return;
+    observer.disconnect();workshop().catch(()=>stage.classList.add('failed'));
+  },{rootMargin:'500px'}).observe(stage);
 })();

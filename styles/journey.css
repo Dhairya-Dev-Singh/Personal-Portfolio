@@ -49,7 +49,7 @@ nav {gap:clamp(14px,1.6vw,32px)}
 .skip-journey:hover,#motion-toggle:hover {color:#fff}
 #cad {padding-top:100px}
 #cad article {background:linear-gradient(130deg,#14202b,#0e1823);border-color:#344858}
-#hardware,#software,#contact {--gold:#e2b580}
+
 #hardware-title,.section h2 {letter-spacing:-.065em}
 .project,.app-card,.featured-card {background:linear-gradient(145deg,#152335,#0a1421);border-color:#344658}
 .instrument {background:radial-gradient(ellipse at 48% 50%,#1e394d,#09111c 75%)}
